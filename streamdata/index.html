@@ -1,0 +1,328 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Streaming Data Usage Calculator</title>
+<meta name="description" content="Estimate streaming data usage by watch hours, video quality and number of devices, so you can pick the right data plan and avoid overage charges.">
+<link rel="canonical" href="https://convert.fixoraa.tech/streamdata/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Streaming Data Usage Calculator — How Much Data Do Netflix, YouTube &amp; Spotify Use?">
+<meta property="og:description" content="Estimate streaming data usage by watch hours, video quality and number of devices, so you can pick the right data plan and avoid overage charges.">
+<meta property="og:url" content="https://convert.fixoraa.tech/streamdata/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "StreamData",
+      "url": "https://convert.fixoraa.tech/streamdata/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Estimate streaming data usage by watch hours, video quality and number of devices, so you can pick the right data plan and avoid overage charges.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How much data does Netflix use per hour?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Around 0.7 GB per hour in SD, about 3 GB per hour in HD, and about 7 GB per hour in 4K, though the exact figure varies by title and connection."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does streaming use data when paused?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. A paused stream stops downloading new data, though a small buffer may already have been downloaded before you paused."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a faster internet connection use more data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not directly, but a faster connection lets services stream at higher quality, which does use more data unless you cap quality in settings."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How much data does YouTube use?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly the same as other video services at the same resolution: about 0.7 GB per hour in SD, 3 GB in HD, and 7 GB or more in 4K."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does music streaming use much data?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Music streaming typically uses about 0.15 GB per hour, so even several hours a day adds up to only a modest monthly total."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I reduce data without watching less?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Lower the maximum resolution in each app, turn on data-saver modes, and download content over Wi-Fi before travelling."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my actual usage higher than this estimate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Other household members, background playback, auto-play, and non-streaming uses like video calls, backups, and game downloads all add data beyond the streaming estimate."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 100 GB enough for streaming?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "It depends. One person watching about an hour of HD a day fits, but a family streaming HD or 4K daily will usually need much more."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#EAF6FF; --surface:#FFFFFF; --accent:#0B5E7E; --accent-ink:#ffffff;
+  --ink:#102A3A; --muted:#475569; --line:#BFDCEB;
+  --display:'Sora',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{max-width:720px;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;box-shadow:0 8px 30px rgba(0,0,0,.06)}
+.tool-card h1{font-family:var(--display);font-size:1.7rem;line-height:1.2;margin-bottom:.4rem}
+.tool-card .sub{color:var(--muted);margin-bottom:1.2rem}
+.tool-card label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.tool-card input,.tool-card select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:#fff;color:#111;min-height:44px}
+.tool-card .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.calc-btn{width:100%;margin-top:1.2rem;padding:.85rem;border:0;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;cursor:pointer;min-height:48px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.presets button{padding:.5rem .9rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.result{margin-top:1.2rem;padding:1rem 1.2rem;border-radius:14px;background:var(--bg);border:1px solid var(--line);font-size:1.05rem}
+.result .big{font-size:1.5rem;font-weight:800}
+.muted{color:var(--muted);font-size:.95rem}
+.hist{margin-top:1rem;font-size:.95rem}
+.hist li{margin:.3rem 0}
+.copy-btn{margin-top:.7rem;padding:.55rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer}
+.maze-grid{font-family:monospace;line-height:1;letter-spacing:0;white-space:pre;overflow-x:auto;font-size:14px}
+@media (max-width:640px){.tool-card{padding:1rem;border-radius:16px}.tool-card .row{grid-template-columns:1fr}.tool-card h1{font-size:1.35rem}.result .big{font-size:1.25rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Streaming Data Usage Calculator">
+<meta name="twitter:description" content="Estimate streaming data usage by watch hours, video quality and number of devices, so you can pick the right data plan and avoid overage charges.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Streaming Data Usage Calculator", "item": "https://convert.fixoraa.tech/streamdata/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="StreamData home">
+      <span class="fx-logo-tile" aria-hidden="true">📶</span>
+      <span class="fx-brand">StreamData</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-stream-flow" aria-label="StreamData tool">
+<div class="tool-card"><h1>Streaming Data Usage Calculator</h1><p class="sub">Enter your daily streaming hours, video quality and devices to estimate monthly data use.</p>
+<label for="sd-hours">Streaming hours per day</label><input id="sd-hours" type="number" value="2" min="0" step="0.5">
+<label for="sd-quality">Video quality</label><select id="sd-quality"><option value="0.7">SD (480p) — about 0.7 GB/hour</option><option value="3" selected>HD (1080p) — about 3 GB/hour</option><option value="7">4K Ultra HD — about 7 GB/hour</option><option value="0.15">Audio only / music — about 0.15 GB/hour</option></select>
+<label for="sd-devices">Number of devices streaming</label><input id="sd-devices" type="number" value="2" min="1" step="1">
+<label for="sd-days">Days per month</label><input id="sd-days" type="number" value="30" min="1" max="31" step="1">
+<div class="presets"><button type="button" data-preset="light">Light viewer</button><button type="button" data-preset="family">Family evening</button><button type="button" data-preset="binge">Weekend binger</button></div>
+<button class="calc-btn" id="sd-calc" type="button">Calculate data usage</button>
+<div class="result" id="sd-result" aria-live="polite">Enter your habits and press Calculate.</div>
+<button class="copy-btn" id="sd-copy" type="button">Copy result</button>
+<div class="hist"><strong>Recent calculations</strong><ul id="sd-hist"></ul></div></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>How much data does streaming really use?</h2>
+<p>Streaming feels free because there is no disc to insert and no file to download, but every minute of video is data travelling to your screen. A standard-definition show sips data, a high-definition film drinks it, and a 4K movie can drain tens of gigabytes in a single evening. The difference matters most when your internet plan has a monthly cap, when you rely on a mobile hotspot, or when several people in one home stream at the same time. Many households only discover the cost when a provider warns them, throttles their speed, or charges for extra data. This calculator turns a vague worry into a concrete number: hours watched, multiplied by the data rate of the chosen quality, multiplied by the number of devices, stretched across a month.</p>
+<p>The headline numbers used here are widely published industry averages. Standard definition at 480p uses roughly 0.7 gigabytes per hour, high definition at 1080p uses roughly 3 gigabytes per hour, and 4K Ultra HD uses roughly 7 gigabytes per hour, with some services reaching higher at maximum quality settings. Audio-only streaming is far lighter, often around 0.15 gigabytes per hour for music. These are averages, not guarantees: a fast-paced sports broadcast with constant motion compresses less efficiently than a slow dialogue scene, and a service that automatically adjusts quality to your connection speed will use less data on a slow line and more on a fast one. Treat the result as a planning figure, then compare it with your actual usage in your provider account to calibrate it for your household.</p>
+<h2>How to use this calculator</h2>
+<p>Start with honest viewing hours. Count the whole household, not just yourself, because the calculator multiplies by devices. If two people watch different shows for two hours each evening, that is four device-hours, not two. Next, choose the quality you actually watch in. Many apps default to the highest quality your screen and connection support, so a 4K television will quietly use 4K data unless you change its settings. If you are unsure, check one service: most video apps show the current resolution in playback settings or in a stats overlay. Finally, enter the number of days you stream in a typical month. The result shows daily data, monthly data, and a plain-language comparison with common plan sizes so you can see whether a 100 GB, 300 GB, or unlimited plan fits.</p>
+<h2>Data usage by quality</h2>
+<table><tr><th>Quality</th><th>Resolution</th><th>Data per hour</th><th>One 2-hour film</th><th>30 days at 2 hours a day</th></tr>
+<tr><td>Audio only</td><td>Music / podcast</td><td>0.15 GB</td><td>0.3 GB</td><td>9 GB</td></tr>
+<tr><td>SD</td><td>480p</td><td>0.7 GB</td><td>1.4 GB</td><td>42 GB</td></tr>
+<tr><td>HD</td><td>1080p</td><td>3 GB</td><td>6 GB</td><td>180 GB</td></tr>
+<tr><td>4K Ultra HD</td><td>2160p</td><td>7 GB</td><td>14 GB</td><td>420 GB</td></tr></table>
+<p>The table makes the trade-off visible. Dropping from 4K to HD cuts data by more than half, and dropping to SD cuts it by roughly ninety percent, while on a phone screen or a small laptop the visual difference is often hard to notice. That is why quality settings are the single most powerful lever for anyone near a data cap. You do not need to give up streaming; you need to match quality to screen size and to the value of each viewing session. A film night on the big television deserves 4K, but a show playing in the background on a tablet does not.</p>
+<h2>Why households underestimate streaming data</h2>
+<p>Three habits cause underestimation. First, people count their own viewing and forget other viewers. Children watching cartoons, a partner watching sport, and a teenager gaming with streamed video all draw from the same monthly allowance. Second, people forget background viewing: a television left playing, a tablet streaming while cooking, or a service auto-playing the next episode all add hours that nobody remembers choosing. Third, people confuse download speed with data volume. A fast 500 Mbps connection does not use more data by itself, but it lets a service stream at maximum quality without buffering, which does use more data. Speed enables quality, and quality consumes data.</p>
+<p>Automatic quality settings deserve special attention. Most services choose the highest quality your connection can sustain, which is convenient but expensive on a capped plan. If your plan is limited, set a maximum quality in each app: SD or HD on phones and tablets, HD on most televisions, and 4K only when you deliberately choose it. Also check for data-saver modes, which many apps now offer. These modes cap resolution and bitrate, and they can halve monthly usage without any change in viewing time. A few minutes in settings often saves more data than a week of rationing viewing hours.</p>
+<h2>Worked examples</h2>
+<p>Consider a single viewer who watches two hours of HD video a day on one device. That is 6 GB a day and 180 GB in a 30-day month, which fits a 300 GB plan comfortably but would strain a 100 GB mobile plan. Now consider a family of four, each streaming two hours of HD a day on separate devices. That is 24 GB a day and 720 GB a month, which exceeds many capped plans and explains why family homes often need unlimited broadband. Switch that family to SD on smaller screens and the same viewing drops to about 168 GB a month. The viewing did not change; only the quality did.</p>
+<p>Consider a 4K household that watches one film every evening. At 7 GB per hour and two hours a night, that is 14 GB a day and 420 GB a month for a single device. Add a second television and a teenager streaming in HD, and the household passes 700 GB easily. None of this means 4K is wasteful; it means 4K households should choose plans accordingly and should not be surprised by usage. Conversely, a music lover who streams audio for four hours a day uses only about 18 GB a month, which is trivial on almost any plan. The lesson is that the type of content matters as much as the time spent.</p>
+<h2>Tips to cut streaming data without cutting viewing</h2>
+<ul><li>Set a maximum resolution per device: SD on phones, HD on laptops, 4K only on the main television.</li><li>Turn on data-saver or low-data modes in each streaming app, especially on mobile connections.</li><li>Download shows over Wi-Fi before travelling instead of streaming them over mobile data.</li><li>Turn off auto-play so a finished episode does not silently start another one.</li><li>Pause or close apps instead of leaving them playing in the background.</li><li>Check your provider usage page monthly and compare it with this estimate to calibrate quality settings.</li></ul>
+<h2>Common mistakes</h2>
+<p>The most common mistake is entering hours for one person instead of total device-hours. Another is assuming that a service always uses its advertised maximum; real usage varies with content and connection, so compare the estimate with a month of real bills. A third mistake is forgetting uploads and other uses: video calls, cloud backups, gaming downloads, and software updates also consume data, so streaming should not be budgeted as if it were the only use. Leave headroom of at least twenty percent above your streaming estimate for everything else. Finally, remember that advertised plan sizes are monthly totals, not daily allowances; a heavy weekend can consume a large share of the month early, so pace usage if your provider enforces a hard cap.</p>
+<h2>Choosing the right plan</h2>
+<p>Use the monthly figure from the calculator as your starting point. If your estimate is under 100 GB, a modest capped plan may be enough, provided other household uses are light. Between 100 GB and 300 GB, a mid-tier plan with a clear overage policy is safer than the cheapest option. Above 300 GB, or for any household with multiple 4K viewers, unlimited broadband usually costs less than overage charges and removes the anxiety of counting gigabytes. Mobile-only households should be especially careful: mobile plans often have lower caps and higher overage prices than home broadband, and a single month of heavy 4K streaming on a phone hotspot can exhaust a mobile allowance quickly. When in doubt, choose the plan that covers your busiest month, not your average month, because caps punish peaks.</p>
+<h3>When to re-check your estimate</h3>
+<p>Re-run the calculation whenever your household changes: a new television, a child starting to stream, a move to a capped plan, or a switch to working from home with video calls all change the picture. Seasonal changes matter too; holidays, school breaks, and major sporting events can double viewing for a few weeks. A quick monthly check, comparing this estimate with actual provider usage, keeps surprises away and lets you adjust quality settings before a cap becomes a problem rather than after.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How much data does Netflix use per hour?</summary><p>Around 0.7 GB per hour in SD, about 3 GB per hour in HD, and about 7 GB per hour in 4K, though the exact figure varies by title and connection.</p></details>
+<details><summary>Does streaming use data when paused?</summary><p>No. A paused stream stops downloading new data, though a small buffer may already have been downloaded before you paused.</p></details>
+<details><summary>Does a faster internet connection use more data?</summary><p>Not directly, but a faster connection lets services stream at higher quality, which does use more data unless you cap quality in settings.</p></details>
+<details><summary>How much data does YouTube use?</summary><p>Roughly the same as other video services at the same resolution: about 0.7 GB per hour in SD, 3 GB in HD, and 7 GB or more in 4K.</p></details>
+<details><summary>Does music streaming use much data?</summary><p>No. Music streaming typically uses about 0.15 GB per hour, so even several hours a day adds up to only a modest monthly total.</p></details>
+<details><summary>Can I reduce data without watching less?</summary><p>Yes. Lower the maximum resolution in each app, turn on data-saver modes, and download content over Wi-Fi before travelling.</p></details>
+<details><summary>Why is my actual usage higher than this estimate?</summary><p>Other household members, background playback, auto-play, and non-streaming uses like video calls, backups, and game downloads all add data beyond the streaming estimate.</p></details>
+<details><summary>Is 100 GB enough for streaming?</summary><p>It depends. One person watching about an hour of HD a day fits, but a family streaming HD or 4K daily will usually need much more.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/dataplan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DataPlan</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/aspectly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Aspectly</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/batterycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BatteryCalc</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/beltfit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Belt Size Calculator: What Belt Size From Your Waist Size?</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/beltsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Belt Size Calculator: What Belt Size Do I Need?</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/carbonwise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CarbonWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/chargewise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChargeWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/daysuntil/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DaysUntil</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">StreamData</div>
+    <p>StreamData estimates how much data your streaming habits use each month, by hours, quality and devices.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcStreamData(hours, gbPerHour, devices){if(hours<=0||gbPerHour<=0||devices<=0)return 0;return Math.round(hours*gbPerHour*devices*100)/100;}
+function calcMonthly(daily, days){return Math.round(daily*days*100)/100;}
+if (typeof document !== 'undefined') {
+var hist=[];
+function renderSD(){var h=+document.getElementById('sd-hours').value,q=+document.getElementById('sd-quality').value,d=+document.getElementById('sd-devices').value,days=+document.getElementById('sd-days').value;var daily=calcStreamData(h,q,d),monthly=calcMonthly(daily,days);var txt='<p class="big">'+monthly+' GB per month</p><p>'+daily+' GB per day &middot; '+days+' days &middot; '+d+' device(s)</p><p class="muted">At this rate a 100 GB plan lasts about '+Math.max(1,Math.floor(100/Math.max(daily,0.01)))+' days.</p>';document.getElementById('sd-result').innerHTML=txt;hist.unshift(monthly+' GB/month');if(hist.length>5)hist.pop();document.getElementById('sd-hist').innerHTML=hist.map(function(x){return '<li>'+x+'</li>';}).join('');}
+document.getElementById('sd-calc').onclick=renderSD;
+var ps=document.querySelectorAll('[data-preset]');
+ps.forEach(function(b){b.onclick=function(){if(b.dataset.preset==='light'){document.getElementById('sd-hours').value=1;document.getElementById('sd-devices').value=1;document.getElementById('sd-quality').value='3';}if(b.dataset.preset==='family'){document.getElementById('sd-hours').value=2;document.getElementById('sd-devices').value=3;document.getElementById('sd-quality').value='3';}if(b.dataset.preset==='binge'){document.getElementById('sd-hours').value=5;document.getElementById('sd-devices').value=1;document.getElementById('sd-quality').value='7';}renderSD();};});
+document.getElementById('sd-copy').onclick=function(){var t=document.getElementById('sd-result').innerText||'';if(typeof navigator!=='undefined'&&navigator.clipboard){navigator.clipboard.writeText(t);} };
+}
+</script>
+</body>
+</html>

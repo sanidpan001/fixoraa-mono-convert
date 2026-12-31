@@ -1,0 +1,366 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Video Frame Rate Calculator — Frames to Seconds at Any FPS</title>
+<meta name="description" content="Convert video frames to seconds and minutes at any frame rate with the free FrameRate calculator.">
+<link rel="canonical" href="https://convert.fixoraa.tech/framerate/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Video Frame Rate Calculator — Frames to Seconds at Any FPS">
+<meta property="og:description" content="Convert video frames to seconds and minutes at any frame rate with the free FrameRate calculator.">
+<meta property="og:url" content="https://convert.fixoraa.tech/framerate/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700;800&family=Karla:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "FrameRate",
+      "url": "https://convert.fixoraa.tech/framerate/",
+      "applicationCategory": "Tech",
+      "operatingSystem": "Web",
+      "description": "Convert video frames to seconds and minutes at any frame rate with the free FrameRate calculator.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert frames to seconds?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide frames by frames per second: seconds equals frames divided by fps. 300 frames at 30 fps is 10 seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I convert seconds to frames?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply seconds by fps: 10 seconds at 30 fps is 300 frames."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Which frame rate should I choose?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "24 fps for a filmic look, 30 fps for clean general video, 60 fps for sports and gaming, and higher rates for slow motion."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why does 300 frames last different times at different rates?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Because duration equals frames divided by fps. The same frame count stretches longer at lower rates and compresses at higher rates."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is slow motion in frame-rate terms?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Footage shot at a higher rate than the timeline plays back slower: 60 fps footage on a 30 fps timeline plays at half speed."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should my timeline rate match my camera rate?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Set one timeline rate and convert all footage to it, or mismatched footage will judder."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is drop-frame timecode?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A display convention for 29.97 fps broadcast that skips timecode numbers to stay aligned with real time. No actual frames are dropped."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does higher frame rate mean bigger files?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Roughly, yes. 60 fps contains twice the frames of 30 fps and needs about twice the storage and encoding effort, all else equal."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#E0F2FE; --surface:#FFFFFF; --accent:#0369A1; --accent-ink:#FFFFFF;
+  --ink:#0F2436; --muted:#3C5468; --line:#BFDDF0;
+  --display:'Oswald',serif; --body:'Karla',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.tool-card{max-width:46rem;margin:0 auto;background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.6rem;box-shadow:0 10px 30px rgba(0,0,0,.07)}
+.tool-card h1{font-family:var(--display);font-size:1.9rem;line-height:1.2;margin-bottom:.4rem;letter-spacing:-.01em}
+.tool-card .lead{color:var(--muted);margin-bottom:1.2rem}
+.tool-card label{display:block;font-weight:600;margin:.9rem 0 .3rem}
+.tool-card input,.tool-card select{width:100%;padding:.7rem .9rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--bg);color:var(--ink);min-height:44px}
+.tool-card .row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+.tool-card button.calc{margin-top:1.2rem;width:100%;padding:.85rem;border:none;border-radius:999px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:1.05rem;cursor:pointer;min-height:48px}
+.tool-card button.calc:hover{filter:brightness(.94)}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin:.8rem 0}
+.presets button{padding:.5rem 1rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:600;cursor:pointer;min-height:40px}
+.presets button:hover{background:var(--accent);color:var(--accent-ink)}
+.result{margin-top:1.2rem;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:1.1rem;font-size:1.05rem}
+.result strong{font-size:1.3rem}
+.mini-btn{margin-top:.7rem;padding:.55rem 1.1rem;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);font-weight:600;cursor:pointer;min-height:40px}
+.hist{margin-top:1rem;color:var(--muted);font-size:.95rem}
+.hist ul{padding-left:1.2rem}
+@media (max-width:640px){.tool-card{padding:1rem;border-radius:16px}.tool-card h1{font-size:1.45rem}.tool-card .row{grid-template-columns:1fr}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Video Frame Rate Calculator — Frames to Seconds at Any FPS">
+<meta name="twitter:description" content="Convert video frames to seconds and minutes at any frame rate with the free FrameRate calculator.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Video Frame Rate Calculator", "item": "https://convert.fixoraa.tech/framerate/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="FrameRate home">
+      <span class="fx-logo-tile" aria-hidden="true">🎬</span>
+      <span class="fx-brand">FrameRate</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-frame-rate" aria-label="FrameRate tool">
+
+<div class="tool-card">
+<h1>Video Frame Rate Calculator</h1>
+<p class="lead">Convert frames to seconds and minutes at any fps — plus plan clip durations.</p>
+<div class="presets">
+<button type="button" data-preset='{"frames":"300","fps":"30"}'>300 frames at 30 fps</button>
+<button type="button" data-preset='{"frames":"1440","fps":"24"}'>1440 frames at 24 fps</button>
+</div>
+<div class="row">
+<div><label for="frames">Frames</label><input id="frames" type="number" value="300" min="0"></div>
+<div><label for="fps">Frame rate (fps)</label><input id="fps" type="number" value="30" min="0"></div>
+</div>
+<p style="color:var(--muted)">Tip: seconds to frames is just seconds × fps — e.g. 10 s at 30 fps = 300 frames.</p>
+<button class="calc" id="calcBtn" type="button">Calculate duration</button>
+<div class="result" id="result" aria-live="polite"></div>
+<button class="mini-btn" id="copyBtn" type="button">Copy result</button>
+<div class="hist" id="hist"></div>
+</div>
+
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+
+<h2>Frames, seconds, and why frame rate runs your video</h2>
+<p>Video is a sequence of still images shown fast enough that the eye perceives motion, and frame rate — frames per second, or fps — is the speed of that sequence. It controls how smooth motion looks, how large files become, and how much time any given number of frames occupies. A clip of 300 frames at 30 fps lasts 10 seconds; the same 300 frames at 24 fps last 12.5 seconds; at 60 fps they last just 5. Every editing decision, from trimming a clip to syncing audio to exporting for a platform, depends on converting between frames and seconds at the project's frame rate. This calculator performs that conversion both ways in spirit — frames to seconds for planning edits, and seconds to frames when you plan in time — so you can think in whichever unit the task at hand demands.</p>
+<p>Frame rate also shapes the feel of footage in ways beginners underestimate. Twenty-four fps carries the familiar motion blur of cinema and feels filmic; 30 fps looks clean and televisual; 60 fps looks hyper-real and is preferred for sports and gaming, where fast motion must stay sharp; 120 fps and beyond enable smooth slow motion when played back at lower rates. Choosing a rate is therefore an aesthetic decision as well as a technical one, and mixing rates carelessly — 24 fps footage on a 30 fps timeline, for example — creates judder that audiences notice even when they cannot name it. Convert first, choose deliberately, and keep the project timeline at one rate throughout.</p>
+<h2>How the calculation works</h2>
+<p>Divide frames by frames per second to get seconds: seconds equals frames divided by fps. Minutes are seconds divided by 60. That is the entire formula, and its simplicity is deceptive, because the errors come not from the maths but from the inputs. The frame rate must be the timeline's rate, not the camera's recording rate — slow-motion footage shot at 120 fps but played on a 30 fps timeline advances at 30 fps, so a 300-frame slow-motion clip occupies 10 timeline seconds, not 2.5. Similarly, variable-frame-rate phone footage can report a nominal rate that differs from its true average, which is why professional workflows convert phone footage to a constant rate before editing. Get the fps right and the conversion is exact; get it wrong and every edit point drifts.</p>
+<p>Timecode adds a wrinkle worth understanding. Professional timelines display time as hours, minutes, seconds, and frames — 00:01:12:15 means 1 minute, 12 seconds, and 15 frames — and converting between timecode and total frames requires multiplying out each unit at the project rate. Drop-frame timecode, used for 29.97 fps broadcast, further complicates the display by skipping numbers to keep timecode aligned with real time, though no actual frames are dropped. For most creators, the frames-to-seconds conversion in this calculator covers daily needs; timecode matters when you deliver broadcast files or collaborate with editors who reference specific frame numbers.</p>
+<h2>Reading your results</h2>
+<table><tr><th>Frames</th><th>At 24 fps</th><th>At 30 fps</th><th>At 60 fps</th></tr>
+<tr><td>300 frames</td><td>12.5 seconds</td><td>10 seconds</td><td>5 seconds</td></tr>
+<tr><td>1,440 frames</td><td>60 seconds</td><td>48 seconds</td><td>24 seconds</td></tr>
+<tr><td>90 frames</td><td>3.75 seconds</td><td>3 seconds</td><td>1.5 seconds</td></tr></table>
+<p>Worked example: 300 frames at 30 fps is exactly 10 seconds, or 0.17 minutes. A longer 1,440-frame clip at 24 fps is exactly 60 seconds, or 1 minute — the length of a full cinematic minute. A short 90-frame cut at 30 fps is 3 seconds, or 0.05 minutes, which is about the length of a quick reaction shot. And a zero-frame clip at any rate is zero seconds — the edge case that confirms the formula behaves at its limits. Notice how the same frame count means very different durations at different rates: frame counts are meaningless without the fps attached, which is why editors always state both together.</p>
+<h2>Choosing the right frame rate</h2>
+<p>Match the rate to the destination and the content. Social platforms accept 30 and 60 fps widely; cinema distribution expects 24; sports and gaming content benefits from 60. Shooting higher than delivery — 60 fps footage delivered at 30 — gives you the option of smooth half-speed slow motion, because every second of delivery can draw on two seconds of captured frames. Shooting lower than delivery forces frame duplication and judder, which is why you should never shoot 24 fps for a 60 fps deliverable. File size also scales with frame rate: all else equal, 60 fps footage contains twice the frames of 30 fps and needs roughly twice the storage and encoding effort. Higher is not better by default; it is a trade of smoothness against size, and the right choice is the lowest rate that serves the content.</p>
+<h3>Practical editing tips</h3>
+<ul>
+<li>Set the timeline rate before importing anything, and convert mismatched footage to it first.</li>
+<li>For slow motion, shoot at a multiple of the delivery rate — 60 for a 30 timeline, 120 for a 60 timeline.</li>
+<li>Count cuts in frames when precision matters: a 6-frame difference at 30 fps is a fifth of a second, enough to change a joke's timing.</li>
+<li>When syncing audio, align by frames, not by seconds rounded to whole numbers, to avoid drift over long clips.</li>
+<li>Export at the timeline rate; re-encoding to a different rate after editing degrades motion quality.</li>
+</ul>
+<h2>From calculation to craft</h2>
+<p>Frame-rate fluency pays off in the edit room in small, constant ways. Knowing that 12 frames at 24 fps is half a second lets you trim with confidence; knowing that a 3-second gap needs 90 frames at 30 fps lets you plan B-roll precisely; knowing that your 10-second intro at 60 fps is 600 frames lets you budget rendering time honestly. The calculator handles the arithmetic, but the craft is in choosing rates deliberately, keeping timelines consistent, and remembering that behind every second of video is a countable number of still images, each one earning its place in the motion you see. Convert carefully, shoot intentionally, and the maths will disappear into footage that simply looks right.</p>
+
+<h2>Audio sync and the shutter connection</h2>
+<p>Frame rate does not only govern pictures; it governs sound sync and motion feel through its relationship with shutter speed. Audio is recorded continuously, while video is sampled in frames, so sync depends on both sharing the same timeline rate — a clip edited at the wrong rate drifts out of sync gradually, by a frame here and there, until lip movement visibly mismatches speech. The fix is the same discipline as before: one timeline rate, all footage converted to it before editing, and audio aligned by frame numbers rather than by rounded seconds. For long recordings such as interviews, even a small rate mismatch accumulates: a 0.1 percent drift over an hour is nearly four seconds, which is unwatchable. Professionals therefore treat rate consistency as a sync requirement, not a cosmetic preference.</p>
+<p>Shutter speed interacts with frame rate through the 180-degree rule: the shutter should typically stay open for about half the frame duration, giving 1/48 second at 24 fps and 1/60 second at 30 fps. This produces the natural motion blur audiences expect; a much faster shutter gives crisp but stuttery motion, while a much slower shutter smears movement. When you raise the frame rate for slow motion, keep the shutter proportional — 1/120 second at 60 fps preserves the same blur character that 1/60 gives at 30 fps. Understanding this relationship helps you choose rates on set, not just in the edit: the rate sets the duration maths this calculator performs, and the shutter sets how each of those frames looks. Together they decide whether your footage feels cinematic, televisual, or hyper-real, and getting both right is what separates footage that looks professional from footage that merely plays.</p>
+
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I convert frames to seconds?</summary><p>Divide frames by frames per second: seconds equals frames divided by fps. 300 frames at 30 fps is 10 seconds.</p></details>
+<details><summary>How do I convert seconds to frames?</summary><p>Multiply seconds by fps: 10 seconds at 30 fps is 300 frames.</p></details>
+<details><summary>Which frame rate should I choose?</summary><p>24 fps for a filmic look, 30 fps for clean general video, 60 fps for sports and gaming, and higher rates for slow motion.</p></details>
+<details><summary>Why does 300 frames last different times at different rates?</summary><p>Because duration equals frames divided by fps. The same frame count stretches longer at lower rates and compresses at higher rates.</p></details>
+<details><summary>What is slow motion in frame-rate terms?</summary><p>Footage shot at a higher rate than the timeline plays back slower: 60 fps footage on a 30 fps timeline plays at half speed.</p></details>
+<details><summary>Should my timeline rate match my camera rate?</summary><p>Yes. Set one timeline rate and convert all footage to it, or mismatched footage will judder.</p></details>
+<details><summary>What is drop-frame timecode?</summary><p>A display convention for 29.97 fps broadcast that skips timecode numbers to stay aligned with real time. No actual frames are dropped.</p></details>
+<details><summary>Does higher frame rate mean bigger files?</summary><p>Roughly, yes. 60 fps contains twice the frames of 30 fps and needs about twice the storage and encoding effort, all else equal.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/daysuntil/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DaysUntil</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/aspectly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Aspectly</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/batterycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BatteryCalc</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/beltfit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Belt Size Calculator: What Belt Size From Your Waist Size?</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/beltsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Belt Size Calculator: What Belt Size Do I Need?</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/carbonwise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CarbonWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/chargewise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChargeWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/dataplan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DataPlan</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">FrameRate</div>
+    <p>FrameRate converts frames to seconds at any fps so edits land exactly on time.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+
+function calcFrameRate(frames, fps) {
+  if (fps <= 0) { return { seconds: 0, minutes: 0 }; }
+  var s = frames / fps;
+  return { seconds: Math.round(s * 100) / 100, minutes: Math.round(s / 60 * 100) / 100 };
+}
+if (typeof document !== 'undefined') {
+  function runCalc() {
+    var frames = parseFloat(document.getElementById('frames').value) || 0;
+    var fps = parseFloat(document.getElementById('fps').value) || 0;
+    var r = calcFrameRate(frames, fps);
+    var out = '<strong>' + frames + ' frames at ' + fps + ' fps = ' + r.seconds + ' seconds (' + r.minutes + ' minutes)</strong>';
+    document.getElementById('result').innerHTML = out;
+    try {
+      var h = JSON.parse(localStorage.getItem('fx_hist') || '[]');
+      h.unshift(out.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim().slice(0, 140));
+      localStorage.setItem('fx_hist', JSON.stringify(h.slice(0, 5)));
+      document.getElementById('hist').innerHTML = '<strong>Recent:</strong><ul>' + h.map(function(x) { return '<li>' + x + '</li>'; }).join('') + '</ul>';
+    } catch (e) {}
+  }
+  document.getElementById('calcBtn').addEventListener('click', runCalc);
+  document.getElementById('copyBtn').addEventListener('click', function() {
+    var t = document.getElementById('result').innerText || '';
+    try { navigator.clipboard.writeText(t); } catch (e) {}
+  });
+  var ps = document.querySelectorAll('[data-preset]');
+  ps.forEach(function(b) {
+    b.addEventListener('click', function() {
+      var p = JSON.parse(b.getAttribute('data-preset'));
+      Object.keys(p).forEach(function(k) { var el = document.getElementById(k); if (el) el.value = p[k]; });
+      runCalc();
+    });
+  });
+  runCalc();
+}
+</script>
+</body>
+</html>

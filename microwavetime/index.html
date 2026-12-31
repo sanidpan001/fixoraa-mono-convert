@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MicrowaveTime: Microwave Wattage Time Converter - Convert</title>
+<meta name="description" content="Convert microwave cooking times between wattages: enter the recipe time and wattage, get your microwave&#x27;s time.">
+<link rel="canonical" href="https://convert.fixoraa.tech/microwavetime/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="MicrowaveTime: Microwave Wattage Time Converter - Convert Times Between Microwaves">
+<meta property="og:description" content="Convert microwave cooking times between wattages: enter the recipe time and wattage, get your microwave&#x27;s time.">
+<meta property="og:url" content="https://convert.fixoraa.tech/microwavetime/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "MicrowaveTime",
+      "url": "https://convert.fixoraa.tech/microwavetime/",
+      "applicationCategory": "Home / Kitchen",
+      "operatingSystem": "Web",
+      "description": "Convert microwave cooking times between wattages: enter the recipe time and wattage, get your microwave's time.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert 3 minutes at 1000W to 800W?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Multiply by 1000 divided by 800: 3.75 minutes, or 3 minutes 45 seconds."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where do I find my microwave's wattage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "On the label inside the door, on the back, or in the manual. Use the output wattage, not the power consumption figure."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my food still cold in the middle?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Microwaves heat unevenly. Stir or turn the food halfway, cover loosely, and let it stand so heat spreads evenly."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert defrost times the same way?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Not exactly. Defrosting uses a low power cycle, so follow your microwave's defrost guide by weight instead."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does a power level change the wattage?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "No. Power levels cycle the full wattage on and off, so 50 percent means half the time at full power, not half the wattage."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Should I trust a converted time exactly?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Treat it as a starting point. Check the food before the time ends, especially the first time, and note the time that works for your machine."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F5F3FF; --surface:#FFFFFF; --accent:#5B21B6; --accent-ink:#FFFFFF;
+  --ink:#1E1B4B; --muted:#57534E; --line:#DDD6FE;
+  --display:'Space Grotesk',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.mw-dial{background:#EDE9FE;border:2px solid var(--line);border-radius:20px;padding:1.4rem;text-align:center;margin-bottom:1.2rem}.mw-dial p:first-child{font-size:1.4rem;font-weight:700}.mw-dial span{font-size:2.8rem;font-family:var(--display);color:var(--accent)}.mw-form{background:var(--surface);border:1.5px solid var(--line);border-radius:18px;padding:1.3rem;display:grid;grid-template-columns:1fr 1fr 1fr;gap:.9rem}.mw-form label{font-weight:600;display:flex;flex-direction:column;gap:.35rem}.mw-form input{padding:.7rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;min-height:44px}.mw-presets{grid-column:1/-1;display:flex;gap:.5rem;flex-wrap:wrap}.mw-presets button{border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.4rem .9rem;cursor:pointer}.mw-go,.mw-copy{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:.8rem 1.2rem;font-weight:700;min-height:44px;cursor:pointer}.mw-go{grid-column:1/-1}.mw-result{margin-top:1.2rem;background:#EDE9FE;border-radius:16px;padding:1.4rem}.mw-result .big{font-size:2.2rem;font-weight:800;font-family:var(--display)}.mw-sub{color:var(--muted);margin:.4rem 0 1.2rem}.mw-note{color:var(--muted);margin-top:1rem}@media(max-width:640px){.mw-form{grid-template-columns:1fr}}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="MicrowaveTime: Microwave Wattage Time Converter - Convert">
+<meta name="twitter:description" content="Convert microwave cooking times between wattages: enter the recipe time and wattage, get your microwave&#x27;s time.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "MicrowaveTime: Microwave Wattage Time Converter", "item": "https://convert.fixoraa.tech/microwavetime/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="MicrowaveTime home">
+      <span class="fx-logo-tile" aria-hidden="true">⏱</span>
+      <span class="fx-brand">MicrowaveTime</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-wave-timer" aria-label="MicrowaveTime tool">
+<h1>MicrowaveTime: Microwave Wattage Time Converter</h1><p class="mw-sub">Convert any microwave time to your wattage, in minutes and seconds.</p><div class="mw-dial" aria-hidden="true"><p>⏱ <span id="mwBig">3:45</span></p><p>Your converted time</p></div><div class="mw-form"><label>Recipe time (minutes)<input id="oldTime" type="number" min="0" step="0.25" value="3"></label><label>Recipe wattage (W)<input id="oldW" type="number" min="0" value="1000"></label><label>Your microwave wattage (W)<input id="newW" type="number" min="0" value="800"></label><div class="mw-presets"><button data-o="1000" data-n="800">1000W &rarr; 800W</button><button data-o="800" data-n="1200">800W &rarr; 1200W</button><button data-o="700" data-n="1000">700W &rarr; 1000W</button></div><button class="mw-go" id="go">Convert time</button></div><div class="mw-result" id="res"><p>Enter the recipe time and both wattages.</p></div><button class="mw-copy" id="copy">Copy result</button><p class="mw-note">Check food before the time ends the first time you convert a recipe. Stir halfway and let food stand so heat spreads evenly.</p>
+  </section>
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why microwave wattage changes cooking time</h2><p>Two microwaves can look identical and cook the same meal in very different times, because their wattage differs. A recipe written for a 1000-watt microwave will undercook in an 800-watt machine and can overcook, splatter or dry out in a 1200-watt one. The reason is straightforward: wattage is power, and cooking a given amount of food needs a given amount of energy. A lower-wattage microwave delivers that energy more slowly, so it needs more time; a higher-wattage microwave delivers it faster, so it needs less. MicrowaveTime converts cooking times between wattages using that energy relationship, so a recipe, a ready meal or a reheating instruction works in your microwave, not just in the one the writer used.</p><h2>How the time conversion works</h2><p>The conversion is based on a simple principle: energy equals power multiplied by time, and the energy needed to heat a particular food by a particular amount stays the same. So the new time equals the old time multiplied by the old wattage divided by the new wattage. For example, three minutes at 1000 watts becomes three minutes and forty-five seconds at 800 watts, because 3 multiplied by 1000 divided by 800 is 3.75 minutes. The calculator does that arithmetic and presents the result in minutes and seconds, which is far easier to set on a microwave keypad than a decimal. It works for any pair of wattages, in either direction, and for any starting time from a few seconds to many minutes.</p><h2>Finding your microwave's wattage</h2><p>Your microwave's wattage is usually printed on a label inside the door, on the back of the machine, or in the instruction manual. If you cannot find it, search for the model number online, where the manufacturer's specification will list the output wattage, not the power consumption, which is a different, higher number. Most home microwaves fall between 700 and 1200 watts, with 800 and 1000 watts being the most common. Ready-meal packaging often gives instructions for two wattages, such as 800 and 1000 watts, and if yours matches one of them, use that instruction directly. If yours matches neither, the calculator bridges the gap: enter the time for the closest listed wattage and convert to yours.</p><h2>Step by step: converting a recipe time</h2><p>Enter the cooking time from the recipe, in minutes, and the wattage the recipe was written for. Then enter your microwave's wattage, and the calculator returns the converted time in minutes and seconds. Set your microwave to that time, but treat the result as a starting point, not a guarantee: stir or turn the food halfway through, because microwaves heat unevenly, and check the food before the time ends, especially the first time you convert a recipe. For foods that must reach a safe temperature, such as reheated leftovers or poultry, use a food thermometer to confirm the centre is hot throughout, rather than relying on time alone. Let the food stand for the time the recipe suggests, because standing time finishes the cooking evenly.</p><h2>Why converted times are approximate, not exact</h2><p>The wattage formula is accurate for the energy delivered, but real cooking also depends on the food's shape, quantity, starting temperature and container. A deep bowl heats differently from a shallow plate, a frozen meal needs more energy than a chilled one, and a large portion needs more time than a small one, even at the same wattage. Microwave ovens also vary: the stated wattage is a nominal figure, and the actual output can differ between models and as a machine ages. That is why converted times should be checked, not followed blindly. If the food is underdone, add time in short bursts of thirty seconds. If it is overdone, note the shorter time that worked and use it next time, because your microwave and your dishes are consistent even when recipes are not.</p><h2>Reheating, defrosting and standing time</h2><p>Reheating is where wattage conversion matters most, because leftovers must be heated thoroughly and evenly to be safe and pleasant. Stir soups and sauces halfway through, turn solid foods over, and cover dishes loosely to keep moisture in and prevent splattering. Defrosting uses a different principle: most microwaves defrost at a low power setting, cycling the magnetron on and off, so a defrost time cannot be converted by wattage alone in the same way; follow your microwave's defrost guide by weight, and check the food frequently. Standing time, the few minutes after the microwave stops, is part of the cooking process: heat continues to spread from hot spots to cold spots, so a meal that looks uneven straight out of the microwave may be perfectly even after standing.</p><h2>Common microwave mistakes</h2><p>The most common mistake is using a recipe time without checking the wattage, which leads to cold centres or dried-out edges. The second is heating for too long in one burst, which creates hot spots and tough textures; shorter bursts with stirring give far better results. A third mistake is using the wrong container: metal must never go in a microwave, and some plastics warp or leach at high temperatures, so use microwave-safe glass, ceramic or labelled plastic. Another frequent error is forgetting to pierce or vent covered food, which can build up steam pressure. Finally, do not run a microwave empty, which can damage the magnetron, and keep the door seals clean, because a damaged seal is a safety issue, not just a cosmetic one.</p><h2>Power levels and when to use them</h2><p>Most microwaves offer power levels from 10 to 100 percent, and these work by cycling the power on and off, not by reducing the wattage continuously. A 50 percent setting on a 1000-watt microwave still delivers 1000 watts when it is on, but only half the time, which is gentler for delicate foods such as chocolate, butter or fish. When converting a recipe that specifies a power level, convert the time first for the wattage, then apply the same power level on your machine, because the cycling behaviour is similar. For melting chocolate or softening butter, use a low power level and short bursts, checking often, because these foods go from perfect to burnt very quickly. For most reheating and cooking, full power with stirring gives the fastest, most even result.</p><h2>Building a reliable routine for your microwave</h2><p>Once you know your microwave's wattage, keep a small note of the converted times that work for your regular meals: your usual ready meal, your porridge, your reheated soup, your vegetables. That personal list is more useful than any generic chart, because it reflects your machine, your dishes and your portions. MicrowaveTime makes the first conversion easy, and your notes make every later cook faster. Cooking well in a microwave is not about fancy features or expensive models; it is about matching time to power, stirring and standing, and checking the result. With the time converted correctly, the meal that was written for someone else's microwave becomes a meal that works perfectly in yours.</p><h2>Converting times for ready meals and leftovers</h2><p>Ready meals are the most common place where wattage conversion is needed, because the packaging usually lists only two wattages and yours may be neither. Start from the listed time for the wattage closest to yours, convert it with the calculator, and then check the meal carefully: ready meals should be piping hot throughout, with no cold spots, before serving. For leftovers, the same rule applies, but the starting temperature matters as well: food straight from the fridge needs the full converted time, while food at room temperature needs a little less. Soups and stews benefit from stirring twice, once halfway and once near the end, because liquid heats unevenly and the surface can look hot while the middle is still cool. Vegetables cook quickly and go soft fast, so convert the time and then check a minute early, especially with a high-wattage microwave. With a little practice, you will know your machine's habits: whether it runs a touch hot, whether the turntable has a cold spot, and how much standing time your usual dishes need. Those habits, combined with a correct wattage conversion, are what make microwave cooking reliable rather than a gamble.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I convert 3 minutes at 1000W to 800W?</summary><p>Multiply by 1000 divided by 800: 3.75 minutes, or 3 minutes 45 seconds.</p></details>
+<details><summary>Where do I find my microwave&#x27;s wattage?</summary><p>On the label inside the door, on the back, or in the manual. Use the output wattage, not the power consumption figure.</p></details>
+<details><summary>Why is my food still cold in the middle?</summary><p>Microwaves heat unevenly. Stir or turn the food halfway, cover loosely, and let it stand so heat spreads evenly.</p></details>
+<details><summary>Can I convert defrost times the same way?</summary><p>Not exactly. Defrosting uses a low power cycle, so follow your microwave's defrost guide by weight instead.</p></details>
+<details><summary>Does a power level change the wattage?</summary><p>No. Power levels cycle the full wattage on and off, so 50 percent means half the time at full power, not half the wattage.</p></details>
+<details><summary>Should I trust a converted time exactly?</summary><p>Treat it as a starting point. Check the food before the time ends, especially the first time, and note the time that works for your machine.</p></details>
+  </section>
+</main>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/panswap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cake Pan Size Converter</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/batterycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BatteryCalc</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/chargewise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChargeWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/climbgrade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Climbing Grade Converter: YDS French UIAA</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/clothsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ClothSize</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/cooktemp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CookTemp</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/cupgrams/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CupGrams</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/drillbit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DrillBit</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">MicrowaveTime</div>
+    <p>MicrowaveTime converts cooking times between microwave wattages, so recipes work in your microwave.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function computeMicrowave(oldMin,oldW,newW){if(!(oldMin>=0)||!(oldW>0)||!(newW>0))return{total:0,min:0,sec:0};var s=oldMin*60*oldW/newW;var r=Math.round(s);return{total:r,min:Math.floor(r/60),sec:r%60};}
+function render(){var t=+document.getElementById('oldTime').value,o=+document.getElementById('oldW').value,n=+document.getElementById('newW').value;var r=computeMicrowave(t,o,n);if(!r.total&&t!==0){document.getElementById('res').innerHTML='<p>Enter a time and two wattages above zero.</p>';return;}document.getElementById('mwBig').textContent=r.min+':'+String(r.sec).padStart(2,'0');document.getElementById('res').innerHTML='<p class="big">'+r.min+' min '+r.sec+' sec</p><p>'+t+' min at '+o+' W becomes '+r.min+':'+String(r.sec).padStart(2,'0')+' at '+n+' W.</p><p>Stir halfway, check before the end, and let the food stand.</p>';}
+document.getElementById('go').addEventListener('click',render);
+document.querySelectorAll('.mw-presets button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('oldW').value=b.dataset.o;document.getElementById('newW').value=b.dataset.n;render();});});
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('res').innerText;navigator.clipboard&&navigator.clipboard.writeText(t);});
+render();
+</script>
+</body>
+</html>

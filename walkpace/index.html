@@ -1,0 +1,308 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Walking Pace Calculator: Pace per Kilometre and Speed</title>
+<meta name="description" content="Calculate walking pace: enter distance and time to get pace per kilometre in seconds and average speed in km per hour.">
+<link rel="canonical" href="https://convert.fixoraa.tech/walkpace/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Walking Pace Calculator: Pace per Kilometre and Speed">
+<meta property="og:description" content="Calculate walking pace: enter distance and time to get pace per kilometre in seconds and average speed in km per hour.">
+<meta property="og:url" content="https://convert.fixoraa.tech/walkpace/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "WalkPace",
+      "url": "https://convert.fixoraa.tech/walkpace/",
+      "applicationCategory": "Health",
+      "operatingSystem": "Web",
+      "description": "Calculate walking pace: enter distance and time to get pace per kilometre in seconds and average speed in km per hour.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a good walking pace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A purposeful daily walk is often 11 to 13 minutes per km, a brisk fitness walk 9 to 11 minutes, and a leisurely stroll 15 minutes or slower; purpose and terrain matter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I calculate walking pace?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Divide total time in seconds by distance in kilometres for pace per km, and divide distance by time in hours for speed in km per hour."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why is my walking pace slower with stops?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stops, traffic lights, hills, and load all lower average pace legitimately. Time a steady stretch without stops for a cleaner training pace."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does walking speed indicate health?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Faster usual walking speed is associated with better fitness and lower frailty in research, but a falling trend with new symptoms deserves medical review, not self-diagnosis."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How can I walk faster?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Walk more often, add short brisk intervals, improve posture and arm swing, wear comfortable shoes, and progress gradually by 10 to 30 seconds per km per month."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "When should walking pain be checked?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Stop and seek advice for chest pain, severe breathlessness, dizziness, worsening joint pain, or new unsteadiness during walking."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#F0FDF4; --surface:#FFFFFF; --accent:#14532D; --accent-ink:#FFFFFF;
+  --ink:#14291A; --muted:#3F5A44; --line:#BFE0C6;
+  --display:'Outfit',serif; --body:'Inter',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+
+.dash{display:grid;grid-template-columns:1.3fr .9fr;gap:1.2rem}
+.dashform{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:1.5rem}
+.dashform h1{font-family:var(--display);font-size:1.8rem;line-height:1.2;margin-bottom:.4rem}
+.dashform .sub{color:var(--muted);margin-bottom:1.1rem}
+.dashres{background:var(--accent);color:var(--accent-ink);border-radius:20px;padding:1.5rem}
+.dashres .result{font-size:1.05rem}
+.dashres .result b{font-size:1.3rem}
+.fld label{display:block;font-weight:700;margin-bottom:.35rem}
+.fld input,.fld select{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:11px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:46px;margin-bottom:.8rem}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{padding:.5rem .95rem;border-radius:999px;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;min-height:42px}
+.btn{background:var(--accent);color:var(--accent-ink);border:2px solid var(--accent-ink);border-radius:999px;padding:.85rem 1.6rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px}
+.btn2{background:transparent;color:var(--accent);border:1.5px solid var(--accent);border-radius:999px;padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.dash{grid-template-columns:1fr}.dashform{padding:1.1rem}.dashform h1{font-size:1.45rem}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Walking Pace Calculator: Pace per Kilometre and Speed">
+<meta name="twitter:description" content="Calculate walking pace: enter distance and time to get pace per kilometre in seconds and average speed in km per hour.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Walking Pace Calculator: Pace per Kilometre and Speed", "item": "https://convert.fixoraa.tech/walkpace/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="WalkPace home">
+      <span class="fx-logo-tile" aria-hidden="true">🚶</span>
+      <span class="fx-brand">WalkPace</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-walkpace-stride" aria-label="WalkPace tool">
+<div class="dash"><div class="dashform"><h1>Walking Pace Calculator</h1><p class="sub">Enter distance and time, and see your walking pace and speed.</p><div class="presets"><button type="button" data-preset="dist:5,mins:30">5 km in 30 min</button><button type="button" data-preset="dist:4,mins:32">4 km in 32 min</button><button type="button" data-preset="dist:3,mins:20">3 km in 20 min</button></div><div><div class="fld"><label for="dist">Distance (km)</label><input id="dist" type="number" value="5" min="0.1" max="100" step="0.1"></div><div class="fld"><label for="mins">Time (minutes)</label><input id="mins" type="number" value="30" min="1" max="600" step="1"></div></div><button class="btn" id="calcBtn" type="button">Calculate my pace</button><p class="hist" id="hist"></p><p class="note">Pace is averaged over the whole walk, including stops. For training paces, time a steady stretch without stops for a cleaner figure.</p></div><div class="dashres"><div class="result" id="res" aria-live="polite">Enter your numbers to see the result.</div><p><button class="btn2" id="copyBtn" type="button">Copy result</button></p></div></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>What this tool does for you</h2>
+<p>Walking pace is a deceptively useful number, because it turns an everyday activity into something measurable, comparable, and trainable, without any special equipment beyond distance and time. Pace per kilometre tells you how long each kilometre takes, speed in kilometres per hour tells you how far you would go in an hour at that rate, and together they let you plan routes, set goals, and notice fitness changes that a step count alone hides. This calculator takes distance and time and returns both figures, so a walk you already did becomes a baseline you can build on.</p>
+<p>The calculation is straightforward and worth checking by hand. Pace in seconds per kilometre is total time in seconds divided by distance in kilometres, so a thirty-minute, five-kilometre walk gives three hundred and sixty seconds per kilometre, or six minutes per kilometre. Speed is distance divided by time in hours, so the same walk gives ten kilometres per hour, which is brisk, while a more typical walking pace of around five to six kilometres per hour corresponds to ten to twelve minutes per kilometre, and the difference between those figures is the difference between a stroll and a workout.</p>
+<h2>How the calculation works</h2>
+<p>Typical paces vary widely with purpose, terrain, age, and fitness, and that variation is normal, not a problem to fix. A leisurely stroll with stops may be fifteen minutes per kilometre or slower, a purposeful daily walk is often eleven to thirteen minutes, a brisk fitness walk is nine to eleven, and trained race walkers go far faster, but the pace that matters is yours, on your usual route, under your usual conditions. Comparing a hilly, stop-start city walk with a flat park walk is misleading, so compare like with like, same route, similar conditions, and watch the trend over weeks.</p>
+<p>Pace is also a health marker that researchers take seriously, because faster usual walking speed is associated with better fitness, lower frailty, and better outcomes in older adults, even though pace itself does not cause health. That association is one reason walking speed is sometimes called a vital sign in geriatrics, and why a gradual slowing over months, especially with new breathlessness, pain, or unsteadiness, deserves attention rather than dismissal. A pace calculator cannot diagnose anything, but a falling trend is useful information to take to a clinician, alongside other symptoms.</p>
+<h2>Getting the best result</h2>
+<p>Improving pace is usually a matter of small, consistent changes rather than dramatic effort. Walking more often, adding short brisk intervals, improving posture with relaxed shoulders and a natural arm swing, wearing comfortable shoes, and choosing flatter, smoother routes for pace work all help, while trying to force a much faster pace in a single walk usually leads to soreness, breathlessness, and abandonment. A realistic goal is ten to thirty seconds per kilometre faster over a month, achieved by regular walks, not by one heroic effort that leaves you aching for days.</p>
+<p>The most common mistake is measuring pace including stops, traffic lights, dog pauses, and photo breaks, and then wondering why the number looks slow. Stops are part of a real walk and should be included in a real-world pace, but for training purposes, a steady stretch timed without stops gives a cleaner figure, and the two should not be confused. Another common mistake is relying on a phone or watch distance that is inaccurate on short or winding routes, where GPS error is proportionally larger, so measuring a known route distance, such as a marked park loop, often beats a device estimate for short walks.</p>
+<h2>Common mistakes to avoid</h2>
+<p>Terrain, load, and weather all affect pace, and they should be noted alongside the number if you want the trend to mean anything. Hills, soft ground, heat, wind, a heavy bag, or walking with small children all slow pace legitimately, and a slower time on a harder route is not a fitness failure. The best walking log records route, distance, time, pace, and a note on conditions, because that context turns a confusing set of numbers into a clear story of progress, plateaus, and the days when life simply got in the way.</p>
+<p>Walking pace also helps with practical planning, which is where most people first use it. Knowing your pace lets you answer how long a route will take, whether you can walk to an appointment instead of driving, how far you can go in a lunch break, and what time to leave for a walk with friends of different speeds. Those practical uses are not trivial, because a walk that fits reliably into a day is a walk that happens, while a walk whose duration is a mystery is a walk that gets skipped, and pace is the number that removes the mystery.</p>
+<h2>Building a lasting habit</h2>
+<p>Building a lasting walking habit means using pace as feedback, not as a judgement, and celebrating consistency before speed. Walk most days, even briefly, track pace weekly rather than daily, since daily variation is large, and set goals around frequency and distance first, with pace as a secondary measure that improves as fitness builds. Walking with a friend, a podcast, or a regular route all help habit formation more than pace targets alone, because enjoyment and routine sustain walking long after motivation for speed fades.</p>
+<p>There are safety limits to pace chasing that must be respected, especially for older adults, people with heart, lung, or joint conditions, and anyone returning to activity after illness or injury. Chest pain, severe breathlessness, dizziness, joint pain that worsens, or new unsteadiness are stop signals, not challenges to push through, and a medical review before starting a brisk walking programme is wise for anyone with significant health conditions or a long period of inactivity. Pace is a tool for healthy progression, not a test to pass at any cost.</p>
+<h2>Safety and common sense</h2>
+<p>Use the calculator to turn your last walk into a baseline, choose a route you enjoy, and retest the same route in a month under similar conditions. A pace that improves by a few seconds per kilometre, sustained over months, represents real fitness gain, better stamina, and a body that moves more easily through daily life, which is the true prize of walking. The number is simple, the habit is powerful, and the combination is hard to beat.</p>
+<p>Measure the route, time it honestly, and let the trend, not one walk, tell you how you are doing.</p>
+<h2>Using pace to plan routes and goals</h2>
+<p>Pace becomes most useful when it leaves the calculator and enters route planning, because knowing your minutes per kilometre lets you design walks that fit real life instead of guessing and either running late or cutting short. To plan a route, multiply your pace by the distance, add a margin for stops, hills, and chatting, and you have a departure time that works, whether the walk is a lunch-break loop, a commute on foot, or a weekend hike with friends of different speeds. For goals, pace gives a measurable target that is more motivating than a vague aim to walk more: choose a favourite route, record its pace this week, and aim to trim ten to twenty seconds per kilometre over the next month through regular walks and short brisk intervals, while keeping distance and frequency as the primary goals. If you walk with others, agree a pace that suits the slowest walker for social walks and save pace work for solo sessions, because a social walk forced to a training pace pleases no one, and a training walk slowed to a stroll trains nothing. Used this way, pace is a planning tool and a progress marker, not a judgement, and it makes walking both more reliable and more rewarding.</p>
+<table><tr><th>Walk</th><th>Pace per km</th><th>Speed</th></tr><tr><td>5 km in 30 min</td><td>6:00 per km</td><td>10 km/h</td></tr><tr><td>4 km in 32 min</td><td>8:00 per km</td><td>7.5 km/h</td></tr><tr><td>3 km in 20 min</td><td>6:40 per km</td><td>9 km/h</td></tr></table><h3>Quick checklist</h3>
+<ul><li>Time a known route for the cleanest pace.</li><li>Include stops in real-world pace, exclude them for training pace.</li><li>Compare the same route under similar conditions.</li><li>Improve by 10 to 30 seconds per km per month.</li><li>Stop for chest pain, dizziness, or worsening joint pain.</li></ul>
+
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What is a good walking pace?</summary><p>A purposeful daily walk is often 11 to 13 minutes per km, a brisk fitness walk 9 to 11 minutes, and a leisurely stroll 15 minutes or slower; purpose and terrain matter.</p></details>
+<details><summary>How do I calculate walking pace?</summary><p>Divide total time in seconds by distance in kilometres for pace per km, and divide distance by time in hours for speed in km per hour.</p></details>
+<details><summary>Why is my walking pace slower with stops?</summary><p>Stops, traffic lights, hills, and load all lower average pace legitimately. Time a steady stretch without stops for a cleaner training pace.</p></details>
+<details><summary>Does walking speed indicate health?</summary><p>Faster usual walking speed is associated with better fitness and lower frailty in research, but a falling trend with new symptoms deserves medical review, not self-diagnosis.</p></details>
+<details><summary>How can I walk faster?</summary><p>Walk more often, add short brisk intervals, improve posture and arm swing, wear comfortable shoes, and progress gradually by 10 to 30 seconds per km per month.</p></details>
+<details><summary>When should walking pain be checked?</summary><p>Stop and seek advice for chest pain, severe breathlessness, dizziness, worsening joint pain, or new unsteadiness during walking.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/runsplit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Running Pace Calculator: Pace Per Kilometre From Time and Distance</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/chargewise/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ChargeWise</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/dataplan/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DataPlan</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/drivecost/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DriveCost</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/lumenroom/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">LumenRoom</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/ratioblend/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Ratio Calculator: Parts, Total, and Percentage Split</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/speedcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Speed Calculator: Distance Divided by Time</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/aspectly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Aspectly</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">WalkPace</div>
+    <p>WalkPace turns distance and time into pace per kilometre and average walking speed.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function calcWalk(dist, mins) { var paceSec = Math.round(mins * 60 / dist); var speedKmh = Math.round(dist / (mins / 60) * 10) / 10; return { paceSec: paceSec, speedKmh: speedKmh }; }
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+        var vals = []; var IDS = ["dist", "mins"];
+        for (var k = 0; k < IDS.length; k++) { var el = document.getElementById(IDS[k]); var v = el ? parseFloat(el.value) : 0; if (isNaN(v)) { v = 0; } vals.push(v); }
+        var r = calcWalk.apply(null, vals);
+        var out = '<b>' + Math.floor(r.paceSec / 60) + ':' + ('0' + (r.paceSec % 60)).slice(-2) + ' per km</b> — average speed <b>' + r.speedKmh + ' km/h</b>.';
+        document.getElementById('res').innerHTML = out;
+        saveHist(out.replace(/<[^>]*>/g, '').slice(0, 90));
+        showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts = v.split(','); for (var j = 0; j < parts.length; j++) { var kv = parts[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>

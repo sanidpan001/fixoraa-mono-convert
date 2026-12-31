@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PanConvert: Baking Pan Size Converter - Scale Recipes to Any</title>
+<meta name="description" content="Convert cake recipes between round, square and rectangular pans by true area, so batter depth and baking time stay right.">
+<link rel="canonical" href="https://convert.fixoraa.tech/panconvert/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="PanConvert: Baking Pan Size Converter - Scale Recipes to Any Tin">
+<meta property="og:description" content="Convert cake recipes between round, square and rectangular pans by true area, so batter depth and baking time stay right.">
+<meta property="og:url" content="https://convert.fixoraa.tech/panconvert/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700;800&family=Public+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "PanConvert",
+      "url": "https://convert.fixoraa.tech/panconvert/",
+      "applicationCategory": "Food",
+      "operatingSystem": "Web",
+      "description": "Convert cake recipes between round, square and rectangular pans by true area, so batter depth and baking time stay right.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How do I convert a cake recipe to a different pan size?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Compare the base areas of the two pans and multiply every ingredient by new area divided by old area. PanConvert does this for you, so the batter depth stays the same."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can I convert a round cake recipe to a square pan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. A square pan holds more than a round pan of the same size: a 20 cm square tin is about 27 percent larger by area than a 20 cm round tin, so you need roughly a quarter more batter."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Do I change the baking time when I change pans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "If the batter depth stays the same, keep the recipe time and test a few minutes early. Deeper batter needs more time; shallower batter needs less."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How full should I fill a cake pan?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "About two-thirds full. This leaves room for the cake to rise without overflowing, and gives an even crumb."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What if the scaled recipe needs two and a half eggs?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Use two whole eggs plus one extra yolk, or round to the nearest whole egg and adjust the other liquid slightly. Do not scale eggs blindly for very large conversions."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Does this work for loaf and Bundt pans?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "For loaf pans it works approximately if you measure across the top. Bundt and novelty pans vary in volume, so compare them by water capacity instead of base area."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FFF7ED; --surface:#FFFFFF; --accent:#B45309; --accent-ink:#FFFFFF;
+  --ink:#292524; --muted:#57534E; --line:#FED7AA;
+  --display:'Fraunces',serif; --body:'Public Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.pc-wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:1.4rem;align-items:stretch}.pc-card{background:var(--surface);border:2px solid var(--line);border-radius:20px;padding:1.4rem;display:flex;flex-direction:column;gap:1rem}.pc-card label{font-weight:600;display:flex;flex-direction:column;gap:.4rem}.pc-card select,.pc-card input{padding:.7rem;border:1.5px solid var(--line);border-radius:10px;font-size:1rem;min-height:44px}.pc-arrow{text-align:center;font-size:1.8rem;color:var(--accent)}.pc-go,.pc-copy{background:var(--accent);color:var(--accent-ink);border:0;border-radius:999px;padding:.8rem 1.2rem;font-weight:700;min-height:44px;cursor:pointer}.pc-presets{display:flex;gap:.5rem;flex-wrap:wrap}.pc-presets button{border:1.5px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:.4rem .9rem;cursor:pointer}.pc-result{background:#FFEDD5;border-radius:20px;padding:1.6rem}.pc-result .big{font-size:2.4rem;font-weight:800;font-family:var(--display)}.pc-sub{color:var(--muted);margin:.4rem 0 1.2rem}.pc-note{color:var(--muted);margin-top:1rem}@media(max-width:640px){.pc-wrap{grid-template-columns:1fr}}
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="PanConvert: Baking Pan Size Converter - Scale Recipes to Any">
+<meta name="twitter:description" content="Convert cake recipes between round, square and rectangular pans by true area, so batter depth and baking time stay right.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "PanConvert: Baking Pan Size Converter", "item": "https://convert.fixoraa.tech/panconvert/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="PanConvert home">
+      <span class="fx-logo-tile" aria-hidden="true">🥧</span>
+      <span class="fx-brand">PanConvert</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-pan-swap" aria-label="PanConvert tool">
+<h1>PanConvert: Baking Pan Size Converter</h1><p class="pc-sub">Scale any recipe to fit the tin you actually own, by true pan area.</p><div class="pc-wrap"><div class="pc-card"><label>Recipe pan<select id="fromPan"><option value="314.16">Round 20 cm</option><option value="201.06">Round 16 cm</option><option value="254.47">Round 18 cm</option><option value="415.48">Round 23 cm</option><option value="490.87">Round 25 cm</option><option value="400">Square 20 cm</option><option value="529">Square 23 cm</option><option value="600">Rect 20 x 30 cm</option><option value="759">Rect 23 x 33 cm</option></select></label><div class="pc-arrow" aria-hidden="true">&rarr;</div><label>Your pan<select id="toPan"><option value="415.48">Round 23 cm</option><option value="201.06">Round 16 cm</option><option value="254.47">Round 18 cm</option><option value="314.16">Round 20 cm</option><option value="490.87">Round 25 cm</option><option value="400">Square 20 cm</option><option value="529">Square 23 cm</option><option value="600">Rect 20 x 30 cm</option><option value="759">Rect 23 x 33 cm</option></select></label><label>One ingredient amount (g)<input id="qty" type="number" min="0" value="200"></label><div class="pc-presets"><button data-q="200">Flour 200 g</button><button data-q="150">Sugar 150 g</button><button data-q="100">Butter 100 g</button></div><button class="pc-go" id="go">Convert recipe</button></div><div class="pc-result" id="res"><p>Choose your pans and press Convert.</p></div></div><button class="pc-copy" id="copy">Copy result</button><p class="pc-note">Fill rule: never fill a cake pan more than two-thirds full. Scale leavening conservatively for very large changes.</p>
+  </section>
+  <div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why pan size changes everything in baking</h2><p>Changing the pan you bake in is never a neutral swap. A cake batter that rises beautifully in a 20 centimetre round tin can overflow a smaller tin, or turn dry and flat in a much larger one, even when the oven temperature and baking time stay exactly the same. The reason is simple geometry: the pan controls how deep the batter sits, how much surface is exposed to heat, and how far heat must travel to reach the centre. A deeper batter takes longer to set, so the outside can over-brown before the middle is cooked. A shallower batter sets faster and loses moisture more quickly. PanConvert exists to remove that guesswork by scaling your recipe in proportion to the actual baking area, so the batter depth stays close to what the original recipe intended.</p><h2>How the conversion actually works</h2><p>The honest way to convert a recipe between pans is to compare their base areas, not their diameters or their names. A round pan's area grows with the square of its diameter, which is why a 23 centimetre tin holds far more than a 20 centimetre tin, even though the diameter has only grown by three centimetres. A rectangular pan's area is its length multiplied by its width. Once you know both areas, the scaling factor is simply the new area divided by the old area. Multiply every ingredient by that factor and the batter depth remains almost identical. This calculator does exactly that arithmetic for you, including the familiar round and rectangular sizes bakers actually own, and it also handles the reverse direction, scaling a large recipe down for a smaller household tin.</p><h2>Choosing the right pan for the recipe</h2><p>Before you convert, check that the new pan is a sensible match at all. As a rule, fill any cake pan only about two-thirds full, leaving room for the batter to rise without spilling over the rim. If the scaled recipe would fill the new pan more than three-quarters full, bake the extra batter as cupcakes or in a second small tin rather than risking an overflow. Equally, if the batter barely covers the base of a very large pan, the cake will bake too fast and dry out, and no amount of careful scaling can fix a pan that is simply the wrong shape for the job. Loaf tins, springform tins and square tins all follow the same area rule, but deep loaf tins behave differently from shallow sandwich tins, so keep the batter depth in mind as well as the area.</p><h2>Step by step: converting a recipe with PanConvert</h2><p>Start by selecting the pan the recipe was written for, then the pan you actually want to use. Enter one ingredient quantity, for example 200 grams of flour, and the calculator shows the scaled amount for the new pan. Repeat for each ingredient, or apply the same scaling factor to the whole list by hand. If the recipe gives ingredient weights, use weights rather than cups, because scaling by weight is far more accurate. After scaling, check the batter depth: pour the batter in and confirm it sits at roughly the same depth as it would have in the original pan. That single visual check catches most conversion mistakes before the tin ever reaches the oven.</p><h2>Adjusting baking time and temperature</h2><p>Scaling the ingredients does not automatically scale the baking time. When the batter depth stays the same, the baking time stays very close to the original, which is the great advantage of area-based conversion. When you deliberately change the depth, for example by baking the same batter in a deeper tin, add time in small steps and test early. Start checking five to ten minutes before the recipe time if the pan is smaller or shallower, and allow extra time if it is deeper. Keep the oven temperature the same in almost all cases; lowering it for a deeper cake often just prolongs the bake and dries the crumb. Use the classic tests for doneness: a skewer inserted in the centre comes out clean or with a few moist crumbs, the top springs back lightly when pressed, and the cake just begins to pull away from the sides of the tin.</p><h2>Common pan conversion mistakes</h2><p>The most common mistake is scaling by diameter instead of area, which understates the change badly. A 25 centimetre tin is not 25 percent larger than a 20 centimetre tin; by area it is more than 50 percent larger. Another frequent error is forgetting the pan's depth, especially when converting between a shallow sandwich tin and a deep springform tin of the same diameter. A third mistake is scaling the leavening agents, such as baking powder, in exact proportion for very large changes; for conversions beyond about double or half the original, keep leavening slightly conservative, because too much raising agent can make a large cake rise and then collapse. Finally, remember that eggs do not scale neatly: when a conversion calls for two and a half eggs, use two whole eggs plus one yolk, or round sensibly and adjust the liquid slightly.</p><h2>Round, square and rectangular pans compared</h2><p>Round pans are the standard for celebration cakes because heat reaches the centre evenly and the shape releases cleanly. Square pans hold more batter than a round pan of the same nominal size: a 20 centimetre square tin has an area of 400 square centimetres, while a 20 centimetre round tin has about 314 square centimetres, so the square tin needs roughly a quarter more batter. Rectangular pans are the workhorses for traybakes, brownies and sheet cakes, and their area rule is the most transparent of all. Loaf pans deserve special care because their sloping sides mean the base area understates the volume; measure across the top for a practical estimate, and fill loaf pans only about two-thirds full so the loaf can dome without spilling. Bundt pans and novelty shapes cannot be converted by base area alone, so for those, measure capacity by filling the pan with water and comparing volumes.</p><h2>Tips for reliable results every time</h2><p>Weigh your ingredients, line the base of the new pan, and grease the sides as the original recipe directs. Preheat the oven fully before the batter goes in, because a converted recipe is more sensitive to a cool start. If you are scaling up for a party, prefer baking two normal cakes rather than one enormous one; large cakes bake unevenly and are harder to handle. Keep a note of conversions that worked, including the pan, the scaling factor and any time adjustment, so next time you can repeat the success without recalculating. Baking is a craft of small, repeatable decisions, and a correct pan conversion is one of the simplest ways to protect a recipe you already trust. With the area matched and the depth preserved, your favourite cake should taste the same in the new tin as it did in the old one.</p><h2>Working with different batters and fillings</h2><p>Not every batter behaves the same way when it moves to a new pan. Dense batters, such as fruit cake or mud cake, rise less and are more forgiving of a deeper tin, because they do not depend on a dramatic oven spring. Light sponge and chiffon batters are the opposite: they need room to climb and they collapse easily if the tin is too deep or the oven door is opened too early. When converting a delicate sponge, prefer a pan that keeps the depth almost identical to the original, and avoid filling the tin above two-thirds under any circumstances. Brownies and traybakes are more tolerant, since a slightly thinner or thicker slab still bakes well, but the texture changes: a thinner brownie will be chewier at the edges, while a thicker one stays fudgy in the middle and needs a longer bake. Cheesecakes deserve extra care because they bake in a water bath or at a low temperature; a larger springform tin changes the setting time more than a normal cake, so check the centre for a slight wobble rather than relying on time alone. Whatever the batter, write down the pan, the factor and the result, because a conversion you record once becomes a reliable recipe of its own.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>How do I convert a cake recipe to a different pan size?</summary><p>Compare the base areas of the two pans and multiply every ingredient by new area divided by old area. PanConvert does this for you, so the batter depth stays the same.</p></details>
+<details><summary>Can I convert a round cake recipe to a square pan?</summary><p>Yes. A square pan holds more than a round pan of the same size: a 20 cm square tin is about 27 percent larger by area than a 20 cm round tin, so you need roughly a quarter more batter.</p></details>
+<details><summary>Do I change the baking time when I change pans?</summary><p>If the batter depth stays the same, keep the recipe time and test a few minutes early. Deeper batter needs more time; shallower batter needs less.</p></details>
+<details><summary>How full should I fill a cake pan?</summary><p>About two-thirds full. This leaves room for the cake to rise without overflowing, and gives an even crumb.</p></details>
+<details><summary>What if the scaled recipe needs two and a half eggs?</summary><p>Use two whole eggs plus one extra yolk, or round to the nearest whole egg and adjust the other liquid slightly. Do not scale eggs blindly for very large conversions.</p></details>
+<details><summary>Does this work for loaf and Bundt pans?</summary><p>For loaf pans it works approximately if you measure across the top. Bundt and novelty pans vary in volume, so compare them by water capacity instead of base area.</p></details>
+  </section>
+</main>
+
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/panswap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Cake Pan Size Converter</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/clothsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ClothSize</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/cupgrams/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CupGrams</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/drillbit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DrillBit</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/hatsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">HatSize</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/papersize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PaperSize</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/ringwisp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">RingWisp</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/shoesizekid/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ShoeSizeKid</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">PanConvert</div>
+    <p>PanConvert scales baking recipes between pans by area, so your cake bakes the same in any tin.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+function computePan(fromArea,toArea,qty){if(!(fromArea>0)||!(toArea>0)||!(qty>=0))return{scale:0,qty:0};var s=toArea/fromArea;return{scale:Math.round(s*100)/100,qty:Math.round(qty*s*10)/10};}
+function render(){var f=+document.getElementById('fromPan').value,t=+document.getElementById('toPan').value,q=+document.getElementById('qty').value;if(!f||!t||q<0||isNaN(q)){document.getElementById('res').innerHTML='<p>Enter a valid amount and choose two pans.</p>';return;}var r=computePan(f,t,q);var warn=r.scale>1.5?' Check the fill level: a much larger pan needs a longer bake check.':'';document.getElementById('res').innerHTML='<p class="big">'+r.qty+' g</p><p>Scaling factor &times;'+r.scale+' (new area '+t+' cm&sup2; vs '+f+' cm&sup2;)</p><p>'+(r.qty>0?'Batter depth stays about the same, so keep the recipe baking time and test 5 minutes early.':'')+warn+'</p>';}
+document.getElementById('go').addEventListener('click',render);
+document.querySelectorAll('.pc-presets button').forEach(function(b){b.addEventListener('click',function(){document.getElementById('qty').value=b.dataset.q;render();});});
+document.getElementById('copy').addEventListener('click',function(){var t=document.getElementById('res').innerText;navigator.clipboard&&navigator.clipboard.writeText(t);});
+render();
+</script>
+</body>
+</html>

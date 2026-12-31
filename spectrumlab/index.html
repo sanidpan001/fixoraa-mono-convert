@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wavelength, Frequency &amp; Photon Energy Converter | SpectraLab</title>
+<meta name="description" content="Free wavelength to frequency converter: photon energy in eV and joules, spectrum band, from gamma rays to radio waves.">
+<link rel="canonical" href="https://convert.fixoraa.tech/spectrumlab/">
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"SpectraLab","url":"https://convert.fixoraa.tech/spectrumlab/","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","description":"Free wavelength to frequency converter: photon energy in eV and joules, spectrum band, from gamma rays to radio waves.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"How are wavelength and frequency related?","acceptedAnswer":{"@type":"Answer","text":"By c = wavelength times frequency, with c = 299,792,458 m/s. Longer wavelength always means lower frequency, and vice versa."}},
+{"@type":"Question","name":"What is a photon's energy?","acceptedAnswer":{"@type":"Answer","text":"E = h times f, where h is Planck's constant. Higher frequency light has more energetic photons; that is why ultraviolet can damage skin while radio waves cannot."}},
+{"@type":"Question","name":"What wavelength is visible light?","acceptedAnswer":{"@type":"Answer","text":"Roughly 380 to 750 nanometres, from violet to red. Green light sits near 500 nm, with a frequency near 6 times 10 to the 14 Hz."}},
+{"@type":"Question","name":"Why use electronvolts for photon energy?","acceptedAnswer":{"@type":"Answer","text":"Because joules give absurdly small numbers for single photons. One electronvolt is 1.602 times 10 to the minus 19 joules, a much handier scale."}},
+{"@type":"Question","name":"Does light change frequency entering glass?","acceptedAnswer":{"@type":"Answer","text":"No. Frequency and photon energy stay the same; the wavelength shortens because light travels slower in the medium."}},
+{"@type":"Question","name":"What band is Wi-Fi in?","acceptedAnswer":{"@type":"Answer","text":"Microwave: 2.4 GHz corresponds to a wavelength of about 12.5 cm, in the microwave part of the spectrum."}}]}</script>
+<style>:root{--bg:#f5f2ec;--card:#ffffff;--headbg:#f8f5ee;--accent:#b45309;--muted:#57534e;--line:#ddd3ba;--focus:#fde68a;--result-bg:#fdf6e3;--badge-bg:#fef3c7;--badge-fg:#78350f;--bodyfont:system-ui,-apple-system,'Segoe UI',Roboto,Arial,sans-serif;--headfont:Georgia,'Times New Roman',serif;--markr:50%;--band:#ffffff;--bench:#efe9d8;--note:#ffffff;--ink:#1e293b;}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+.text-center{text-align:center}.block{display:block}.flex{display:flex}
+.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.shrink-0{flex-shrink:0}
+.scale-\[0\.44\]{transform:scale(0.44)}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:0.18em}
+.uppercase{text-transform:uppercase}.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:0.375rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--bodyfont);line-height:1.6}
+a{color:var(--accent)}button{cursor:pointer;font-family:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:0 20px}
+header.site{border-bottom:1px solid var(--line);background:var(--headbg)}
+.head-in{display:flex;align-items:center;gap:14px;padding:14px 0;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--ink)}
+.mark{width:44px;height:44px;border-radius:var(--markr);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:22px;color:#fff;background:var(--accent);box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.brand{font-family:var(--headfont);font-size:24px;font-weight:800;letter-spacing:-.02em}
+.nav{margin-left:auto;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.btn{display:inline-block;text-decoration:none;font-weight:700;font-size:14px;padding:9px 16px;border-radius:999px;border:1.5px solid var(--accent);color:var(--accent);background:#fff}
+.btn.solid{background:var(--accent);color:#fff}
+.badge{display:inline-block;font-size:12px;font-weight:800;letter-spacing:.04em;padding:5px 11px;border-radius:999px;background:var(--badge-bg);color:var(--badge-fg)}
+h1{font-family:var(--headfont);line-height:1.15}
+.toolcard{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;box-shadow:0 8px 30px rgba(0,0,0,.05)}
+label{font-weight:700;font-size:14px;display:block;margin:14px 0 5px}
+input,select,textarea{width:100%;padding:11px 13px;border:1.5px solid var(--line);border-radius:11px;font-size:16px;background:#fff;color:#1e293b;font-family:inherit}
+input:focus,select:focus,textarea:focus{outline:3px solid var(--focus);border-color:var(--accent)}
+.primary{background:var(--accent);color:#fff;border:0;border-radius:12px;padding:13px 22px;font-size:16px;font-weight:800;margin-top:18px}
+.ghost{background:#fff;color:var(--accent);border:1.5px solid var(--accent);border-radius:12px;padding:10px 16px;font-weight:700}
+.result{margin-top:20px;padding:18px 20px;border-radius:14px;background:var(--result-bg);border:1px solid var(--line)}
+.result b{font-size:20px}.big{font-size:30px;font-weight:800;font-family:var(--headfont)}
+.muted{color:var(--muted);font-size:14px}.small{font-size:13px}
+.row{display:grid;gap:16px}.row2{grid-template-columns:1fr 1fr}.row3{grid-template-columns:1fr 1fr 1fr}
+.hist{margin-top:14px;font-size:14px}.hist div{padding:6px 0;border-bottom:1px dashed var(--line)}
+.presetbar{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.chip{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:6px 13px;font-size:13px;font-weight:700;color:var(--ink)}
+.chip:hover{border-color:var(--accent);color:var(--accent)}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:8px 10px;border-bottom:1px solid var(--line);text-align:left}
+article{max-width:760px;margin:0 auto;padding:10px 0 30px}article h2{font-family:var(--headfont);margin-top:34px}
+article h3{margin-top:24px}section.faqs{max-width:760px;margin:0 auto;padding-bottom:30px}
+.faq{border:1px solid var(--line);border-radius:12px;padding:14px 18px;margin:10px 0;background:var(--card)}
+.faq b{display:block;margin-bottom:4px}
+footer.site{border-top:1px solid var(--line);background:var(--headbg);padding:26px 0 34px;margin-top:10px}
+.foot-in{display:flex;gap:18px;flex-wrap:wrap;align-items:flex-start;justify-content:space-between}
+@media(max-width:640px){.row2,.row3{grid-template-columns:1fr}.toolcard{padding:18px 15px}.brand{font-size:20px}.big{font-size:25px}.head-in{padding:12px 0}}
+</style><meta property="og:title" content="Wavelength, Frequency &amp; Photon Energy Converter | SpectraLab">
+<meta property="og:description" content="Free wavelength to frequency converter: photon energy in eV and joules, spectrum band, from gamma rays to radio waves.">
+<meta property="og:url" content="https://convert.fixoraa.tech/spectrumlab/">
+<meta property="og:type" content="website">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Wavelength, Frequency &amp; Photon Energy Converter | SpectraLab">
+<meta name="twitter:description" content="Free wavelength to frequency converter: photon energy in eV and joules, spectrum band, from gamma rays to radio waves.">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "SpectraLab", "item": "https://convert.fixoraa.tech/spectrumlab/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body><header class="site"><div class="wrap head-in">
+<a class="logo" href="https://fixoraa.tech"><span class="mark" >Sp</span><span class="brand">SpectraLab</span></a>
+<nav class="nav"><span class="badge">Unlimited Free Usage</span>
+<a class="btn" href="https://fixoraa.tech">Home</a><a class="btn solid" href="https://fixoraa.tech">More Tools</a></nav></div></header><div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div><main><section class="wrap" style="padding:28px 20px 6px"><h1 style="font-size:36px;margin:0 0 6px">Wavelength, frequency, and photon energy — any one in, all three out, with the spectrum band named.</h1><p class="muted">c = lambda f and E = hf. Enter a wavelength, frequency, or energy and the rest follow exactly.</p></section>
+<section class="wrap" style="padding:14px 20px 30px"><div style="background:var(--bench);border:1px solid var(--line);border-radius:18px;padding:20px">
+<div class="small" style="font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin-bottom:14px">Workbench &mdash; SpectraLab</div>
+<div class="toolcard" style="box-shadow:none"><section id="tool"><h2 style="margin-top:0">Wavelength, frequency &amp; photon energy converter</h2>
+<p class="muted">Enter any one of the three and the other two follow, with the spectrum band.</p>
+<label for="spMode">What do you know?</label><select id="spMode"><option value="wl">Wavelength (nm)</option><option value="fr">Frequency (Hz)</option><option value="en">Photon energy (eV)</option></select>
+<label for="spVal">Value</label><input id="spVal" type="number" step="any" value="500">
+<div class="presetbar"><button class="chip" onclick="spSet('wl',500)">Green light 500 nm</button><button class="chip" onclick="spSet('fr',100000000)">FM radio 100 MHz</button><button class="chip" onclick="spSet('wl',0.1)">X-ray 0.1 nm</button><button class="chip" onclick="spSet('fr',2400000000)">Wi-Fi 2.4 GHz</button></div>
+<button class="primary" onclick="spCalc()">Convert the light</button>
+<div class="result" id="spOut" style="display:none"></div>
+<div style="margin-top:14px"><button class="ghost" onclick="spCopy()">Copy result</button></div>
+<div class="hist" id="spHist"></div>
+<script>
+function spSet(m,v){document.getElementById('spMode').value=m;document.getElementById('spVal').value=v;spCalc();}
+function band(wl){if(wl<0.01)return 'Gamma ray';if(wl<10)return 'X-ray';if(wl<380)return 'Ultraviolet';if(wl<750)return 'Visible light';if(wl<1e6)return 'Infrared';if(wl<1e9)return 'Microwave';return 'Radio wave';}
+function spCalc(){var mode=document.getElementById('spMode').value,v=parseFloat(document.getElementById('spVal').value);var out=document.getElementById('spOut');
+if(!(v>0)){out.style.display='block';out.innerHTML='<b>Check your input</b><p class="small">The value must be positive.</p>';return;}
+var c=299792458,h=6.626e-34,eV=1.602e-19,wl,fr,en;
+if(mode==='wl'){wl=v*1e-9;fr=c/wl;en=h*fr/eV;}
+else if(mode==='fr'){fr=v;wl=c/fr;en=h*fr/eV;}
+else{en=v;fr=en*eV/h;wl=c/fr;}
+var wlnm=wl*1e9;
+out.style.display='block';out.innerHTML='<div class="small">RESULT</div><div class="big">'+band(wlnm)+'</div><table><tr><th>Wavelength</th><td>'+fmt(wlnm)+' nm</td></tr><tr><th>Frequency</th><td>'+fr.toExponential(3)+' Hz</td></tr><tr><th>Photon energy</th><td>'+en.toFixed(3)+' eV ('+(en*eV).toExponential(3)+' J)</td></tr></table>';
+var hst=document.getElementById('spHist');hst.innerHTML='<div>'+band(wlnm)+': '+fmt(wlnm)+' nm, '+fr.toExponential(2)+' Hz, '+en.toFixed(2)+' eV</div>'+hst.innerHTML;}
+function fmt(x){if(x>=1000)return x.toFixed(0);if(x>=1)return x.toFixed(2);return x.toExponential(2);}
+function spCopy(){var t=document.getElementById('spOut').innerText;if(navigator.clipboard)navigator.clipboard.writeText(t);}
+</script></section></div></div></section></main><div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div><article><h2>About this wavelength frequency calculator</h2><p>Light is a traveller with three passports, and any one of them identifies it completely. A beam of light can be described by its wavelength, the distance between successive crests, by its frequency, how many crests pass each second, or by the energy of its individual photons, and each description can be converted exactly into the other two. A wavelength, frequency, and photon energy converter does that conversion instantly and also names the part of the electromagnetic spectrum the light belongs to, from gamma rays through visible light to long radio waves. That naming step matters, because the same equations describe the light that lets you read this page and the radio waves carrying a phone call, and the only difference is where they sit on the spectrum.</p><p>The two equations behind the tool are among the most famous in physics. The wave equation says that the speed of light equals wavelength times frequency, c = lambda times f, where c is 299,792,458 metres per second in a vacuum. The quantum equation, due to Planck, says that a photon's energy equals Planck's constant times its frequency, E = h times f, where h is 6.626 times 10 to the minus 34 joule-seconds. Together they mean that short wavelengths imply high frequencies and high energies, while long wavelengths imply low frequencies and low energies, and the relationship is exact rather than approximate. Visible light, for example, occupies only a sliver of the spectrum, roughly 380 to 750 nanometres, yet it is the sliver our eyes evolved to use, because it is the part of sunlight that passes most easily through air and water.</p><p>Using the tool is a one-input job. Choose whether you know the wavelength, the frequency, or the photon energy, type in the value in the stated unit, nanometres for wavelength, hertz for frequency, or electronvolts for energy, and press convert. The preset buttons jump to landmarks across the spectrum: green light at 500 nanometres, FM radio at 100 megahertz, an X-ray at 0.1 nanometres, and Wi-Fi at 2.4 gigahertz, which together show how wildly the numbers range while the same two equations keep working. Results show all three quantities, with energy in both electronvolts, the natural unit for single photons, and joules, the standard unit of physics, plus the spectrum band, and the history keeps a trail of the conversions you compared.</p><p>Green light makes a satisfying worked example. A wavelength of 500 nanometres is 500 times 10 to the minus 9 metres, and dividing the speed of light by that wavelength gives a frequency of about 5.996 times 10 to the 14 hertz, nearly six hundred trillion waves per second. Multiplying that frequency by Planck's constant gives a photon energy of about 3.97 times 10 to the minus 19 joules, which is about 2.48 electronvolts. Those numbers are worth pausing over: a single photon of green light carries an almost unimaginably small amount of energy, yet a sunlit scene delivers so many photons that the total is ample, and the whole of human colour vision rests on distinguishing photons that differ by less than an electronvolt.</p><p>The spectrum bands themselves tell a story about technology and safety. Radio waves, the longest, carry broadcasts and phone calls precisely because they travel far and pass through obstacles. Microwaves heat food by agitating water molecules and also carry Wi-Fi and radar. Infrared is felt as heat and is used by remote controls and night-vision cameras. Visible light is the narrow band our eyes detect. Ultraviolet, just beyond violet, causes sunburn and is used for sterilisation, because its photons carry enough energy to damage molecules. X-rays pass through soft tissue but not bone, which is why they image skeletons, and gamma rays, the most energetic of all, come from nuclear processes and are used carefully in medicine and industry. The converter's band label is therefore not decoration: it tells you what kind of interaction with matter to expect.</p><p>Two practical points prevent most errors. First, mind the units: wavelengths in this tool are nanometres, so a wavelength quoted in micrometres or metres must be converted first, and a frequency quoted in megahertz must be expanded to hertz, since a factor of a million in either direction produces a confidently wrong answer. Second, remember that these equations describe light in a vacuum; inside glass or water, light slows and its wavelength shortens, while its frequency, and therefore its photon energy, stays the same, which is why a beam changes colour neither when it enters water nor when it leaves. Keep those two cautions in mind, and the tool becomes a reliable bridge between the wave picture and the photon picture of light, two views of the same reality that every physics student must learn to hold at once.</p><p>A second worked example at the radio end of the spectrum shows how extreme the numbers become. An FM station broadcasting at 100 megahertz has a wavelength of the speed of light divided by 100 million, which is exactly 3 metres, and its photons each carry about 6.63 times 10 to the minus 26 joules, or about 4.14 times 10 to the minus 7 electronvolts, an almost absurdly small energy. A radio antenna a metre or two long is therefore not an arbitrary size: it is a substantial fraction of the wavelength it is built to receive, which is why antennas scale with the band they serve. Compare that with an X-ray photon at 0.1 nanometres, carrying about 12,400 electronvolts, roughly thirty billion times more energetic, and the reason X-rays image bone while radio waves pass through walls becomes a matter of arithmetic rather than mystery.</p><p>The spectrum was assembled piece by piece over more than a century, and the story is worth knowing. Newton split sunlight with a prism in the 1660s but knew only visible light. In 1800 William Herschel discovered infrared by measuring heat beyond the red end of the spectrum, and the following year Johann Ritter found ultraviolet beyond the violet end. Radio waves were predicted by Maxwell's equations in the 1860s and produced by Hertz in the 1880s, X-rays were discovered by Roentgen in 1895, and gamma rays by Villard in 1900. Maxwell's great unification showed that all of these are the same phenomenon, oscillating electric and magnetic fields travelling at one speed, differing only in frequency, and this converter is, in a small way, a monument to that unification.</p><p>Practical measurement brings one more consideration: the values this tool computes assume light travelling in a vacuum, where its speed is exactly 299,792,458 metres per second. In air the speed is only very slightly lower, by about three parts in ten thousand, so the vacuum values are accurate for nearly every purpose outside a laboratory. In water or glass, however, the speed falls noticeably, to about 225 million metres per second in water and 200 million in glass, which shortens the wavelength while leaving the frequency unchanged. That is why a beam of light keeps its colour when it enters water even though its wavelength changes, and why optical instruments must be designed for the medium they actually operate in.</p><p>A final practical note: when you use this converter for photography or lighting, remember that colour names are approximate. Two lights can share a wavelength yet look different if one is a narrow laser line and the other a broad spectrum, and human colour perception depends on all three cone types together. The converter gives you exact physical quantities; the eye adds its own interpretation on top.</p></article><section class="faqs"><h2>Frequently asked questions</h2><div class="faq"><b>How are wavelength and frequency related?</b><p style="margin:0">By c = wavelength times frequency, with c = 299,792,458 m/s. Longer wavelength always means lower frequency, and vice versa.</p></div><div class="faq"><b>What is a photon&#x27;s energy?</b><p style="margin:0">E = h times f, where h is Planck&#x27;s constant. Higher frequency light has more energetic photons; that is why ultraviolet can damage skin while radio waves cannot.</p></div><div class="faq"><b>What wavelength is visible light?</b><p style="margin:0">Roughly 380 to 750 nanometres, from violet to red. Green light sits near 500 nm, with a frequency near 6 times 10 to the 14 Hz.</p></div><div class="faq"><b>Why use electronvolts for photon energy?</b><p style="margin:0">Because joules give absurdly small numbers for single photons. One electronvolt is 1.602 times 10 to the minus 19 joules, a much handier scale.</p></div><div class="faq"><b>Does light change frequency entering glass?</b><p style="margin:0">No. Frequency and photon energy stay the same; the wavelength shortens because light travels slower in the medium.</p></div><div class="faq"><b>What band is Wi-Fi in?</b><p style="margin:0">Microwave: 2.4 GHz corresponds to a wavelength of about 12.5 cm, in the microwave part of the spectrum.</p></div></section><section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/batterycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BatteryCalc</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/climbgrade/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Climbing Grade Converter: YDS French UIAA</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/clothsize/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">ClothSize</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/cooktemp/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CookTemp</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/cupgrams/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">CupGrams</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/drillbit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">DrillBit</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/flourswap/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Flour Substitution Chart &amp; Weight Converter</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/flowrate/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">FlowRate</a></li></ul></section>
+<footer class="site"><div class="wrap foot-in"><div style="max-width:520px">
+<div class="brand" style="font-size:19px">SpectraLab</div><p class="muted" style="margin:6px 0">A free wavelength frequency calculator for everyone, no signup needed.</p></div>
+<div><a class="btn" href="https://fixoraa.tech">Home</a> <a class="btn" href="https://fixoraa.tech">More Tools</a>
+<p class="small" style="margin-top:12px">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free tools, no signup, no paywall.</p></div></div></footer></body></html>

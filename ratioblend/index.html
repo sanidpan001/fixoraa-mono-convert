@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en">
+<head>
+<link rel="preconnect" href="https://www.highrevenueformat.com">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ratio Calculator: Parts, Total, and Percentage Split</title>
+<meta name="description" content="Split a total by ratio: enter two parts to get the total and each part&#x27;s percentage share. Free and unlimited online — no account needed, results in seconds.">
+<link rel="canonical" href="https://convert.fixoraa.tech/ratioblend/">
+<meta name="robots" content="index, follow">
+<meta property="og:title" content="Ratio Calculator: Parts, Total, and Percentage Split">
+<meta property="og:description" content="Split a total by ratio: enter two parts to get the total and each part&#x27;s percentage share.">
+<meta property="og:url" content="https://convert.fixoraa.tech/ratioblend/">
+<meta property="og:type" content="website">
+<script defer src="https://t.fixoraa.tech/track.js"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;600;700;800&family=PT+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "WebApplication",
+      "name": "RatioBlend",
+      "url": "https://convert.fixoraa.tech/ratioblend/",
+      "applicationCategory": "Math",
+      "operatingSystem": "Web",
+      "description": "Split a total by ratio: enter two parts to get the total and each part's percentage share.",
+      "offers": {
+        "@type": "Offer",
+        "price": "0",
+        "priceCurrency": "USD"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "What is a ratio?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "A ratio compares two quantities by parts. Three to one means three parts of the first for every one part of the second."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "How do I turn a ratio into percentages?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Add the parts for the total, divide each part by the total, and multiply by one hundred."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Why do my percentages not sum to exactly one hundred?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Rounding to two decimals can leave a tiny gap. The unrounded shares always sum to exactly one hundred."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Can ratios have more than two parts?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes, but this planner handles two parts. For three parts, add all three for the total and divide each part by it."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Is 3 to 1 the same as 6 to 2?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Yes. Multiplying both parts by the same number leaves the split unchanged."
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "Where are ratios used?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "Recipes, mixtures, paint, money splits, scale models, and any situation where parts combine into a whole."
+          }
+        }
+      ]
+    }
+  ]
+}
+</script>
+<style>
+
+:root{
+  --bg:#FDF8F0; --surface:#FFFFFF; --accent:#7C2D12; --accent-ink:#FFFFFF;
+  --ink:#431407; --muted:#44403C; --line:#FED7AA;
+  --display:'Oswald',serif; --body:'PT Sans',system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{font-family:var(--body);background:var(--bg);color:var(--ink);line-height:1.6;font-size:16px}
+.fx-container{max-width:72rem;margin:0 auto;padding-left:1rem;padding-right:1rem}
+@media(min-width:640px){.fx-container{padding-left:1.5rem;padding-right:1.5rem}}
+/* ad utilities (for the verbatim ad snippets) */
+.no-print{}
+.mx-auto{margin-left:auto;margin-right:auto}.max-w-6xl{max-width:72rem}
+.px-4{padding-left:1rem;padding-right:1rem}.pt-4{padding-top:1rem}.pb-4{padding-bottom:1rem}
+@media(min-width:640px){.sm\:px-6{padding-left:1.5rem;padding-right:1.5rem}.sm\:scale-100{transform:scale(1)}}
+.text-center{text-align:center}.block{display:block}
+.text-\[10px\]{font-size:10px}.tracking-\[0\.18em\]{letter-spacing:.18em}.uppercase{text-transform:uppercase}
+.text-slate-400{color:#94a3b8}.mb-1\.5{margin-bottom:.375rem}
+.flex{display:flex}.justify-center{justify-content:center}.overflow-hidden{overflow:hidden}
+.origin-top{transform-origin:top}.scale-\[0\.44\]{transform:scale(.44)}.shrink-0{flex-shrink:0}
+/* header */
+.fx-header{background:var(--surface);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:50}
+.fx-header-in{display:flex;align-items:center;gap:.9rem;padding:.8rem 0;flex-wrap:wrap}
+.fx-logo{display:flex;align-items:center;gap:.65rem;text-decoration:none;color:var(--ink)}
+.fx-logo-tile{width:44px;height:44px;border-radius:14px;background:var(--accent);color:var(--accent-ink);
+  display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:700;flex-shrink:0;
+  box-shadow:0 4px 14px rgba(0,0,0,.12)}
+.fx-brand{font-family:var(--display);font-size:1.45rem;font-weight:700;letter-spacing:-.01em;line-height:1.1}
+.fx-nav{margin-left:auto;display:flex;gap:.6rem;align-items:center;flex-wrap:wrap}
+.fx-btn{display:inline-block;padding:.55rem 1.1rem;border-radius:999px;text-decoration:none;font-weight:600;font-size:.92rem;
+  border:2px solid var(--accent);color:var(--accent);background:transparent;transition:all .18s ease;min-height:44px;line-height:1.5}
+.fx-btn:hover{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid{background:var(--accent);color:var(--accent-ink)}
+.fx-btn.solid:hover{filter:brightness(.94)}
+.fx-badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.78rem;font-weight:700;letter-spacing:.04em;
+  text-transform:uppercase;color:var(--accent);border:1.5px dashed var(--accent);border-radius:999px;padding:.3rem .8rem;white-space:nowrap}
+/* tool section */
+.tool-sec{padding:2.2rem 0 1rem}
+/* article */
+.article-sec{padding:2.5rem 0;max-width:46rem;margin:0 auto}
+.article-sec h2{font-family:var(--display);font-size:1.55rem;margin:2rem 0 .8rem;line-height:1.25;letter-spacing:-.01em}
+.article-sec h3{font-size:1.15rem;margin:1.5rem 0 .6rem}
+.article-sec p,.article-sec li{margin-bottom:.85rem;color:var(--ink)}
+.article-sec ul,.article-sec ol{padding-left:1.4rem;margin-bottom:1rem}
+.article-sec table{width:100%;border-collapse:collapse;margin:1rem 0;font-size:.95rem}
+.article-sec th,.article-sec td{border:1px solid var(--line);padding:.55rem .7rem;text-align:left}
+.article-sec th{background:var(--surface);font-weight:700}
+/* faq */
+.faq-sec{padding:1rem 0 3rem;max-width:46rem;margin:0 auto}
+.faq-sec h2{font-family:var(--display);font-size:1.55rem;margin-bottom:1.2rem}
+.faq-sec details{background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-bottom:.7rem;overflow:hidden}
+.faq-sec summary{padding:1rem 1.2rem;font-weight:600;cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:1rem;min-height:44px}
+.faq-sec summary::-webkit-details-marker{display:none}
+.faq-sec summary::after{content:'+';font-size:1.4rem;color:var(--accent);flex-shrink:0}
+.faq-sec details[open] summary::after{content:'\2013'}
+.faq-sec details p{padding:0 1.2rem 1.1rem;color:var(--muted)}
+/* footer */
+.fx-footer{background:var(--surface);border-top:1px solid var(--line);padding:2.2rem 0;margin-top:1rem}
+.fx-footer .fx-brand{font-size:1.2rem}
+.fx-footer p{color:var(--muted);font-size:.95rem;max-width:44rem;margin:.5rem 0}
+.fx-footer nav{display:flex;gap:1.2rem;margin:1rem 0;flex-wrap:wrap}
+.fx-footer nav a{color:var(--accent);font-weight:600;text-decoration:none}
+.fx-footer nav a:hover{text-decoration:underline}
+.fx-credit{font-size:.9rem;color:var(--muted)}
+.fx-credit a{color:var(--accent);font-weight:700;text-decoration:none}
+@media(max-width:640px){.fx-brand{font-size:1.2rem}.tool-sec{padding:1.4rem 0 .6rem}}
+@media print{.no-print{display:none!important}}
+
+.tool-stack{border-radius:20px;background:var(--surface);border:1px solid var(--line);padding:1.6rem;box-shadow:0 12px 30px rgba(0,0,0,.06)}
+.tool-stack h1{font-family:var(--display);font-size:1.8rem;line-height:1.15;margin-bottom:.5rem}
+.tool-stack .sub{color:var(--muted);margin-bottom:1.1rem}
+.fld{margin-bottom:.9rem}
+.fld label{display:block;font-weight:700;margin-bottom:.3rem}
+.fld input,.fld select{width:100%;padding:.7rem .85rem;border:1.5px solid var(--line);border-radius:12px;font-size:1rem;background:var(--surface);color:var(--ink);min-height:46px}
+.presets{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1rem}
+.presets button{border-radius:10px;padding:.5rem 1rem;border:1.5px solid var(--accent);background:transparent;color:var(--accent);font-weight:700;cursor:pointer;min-height:40px}
+.btn{border-radius:10px;background:var(--accent);color:var(--accent-ink);border:none;padding:.9rem 1.8rem;font-size:1rem;font-weight:800;cursor:pointer;min-height:48px}
+.btn2{border-radius:10px;background:transparent;color:var(--accent);border:1.5px solid var(--accent);padding:.6rem 1.2rem;font-weight:700;cursor:pointer;min-height:44px}
+.result{border-radius:14px;border:1px solid var(--line);text-align:center;margin-top:1.1rem;background:var(--bg);padding:1rem;font-size:1.05rem}
+.result b{font-size:1.25rem}
+.hist{margin-top:.8rem;color:var(--muted);font-size:.9rem}
+.note{margin-top:.8rem;color:var(--muted);font-size:.92rem}
+@media (max-width:640px){.tool-stack{border-radius:20px;padding:1rem}.tool-stack h1{font-size:1.45rem}}
+.formgrid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+@media (max-width:640px){.formgrid{grid-template-columns:1fr}}
+
+</style>
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Ratio Calculator: Parts, Total, and Percentage Split">
+<meta name="twitter:description" content="Split a total by ratio: enter two parts to get the total and each part&#x27;s percentage share.">
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": 1, "name": "Fixoraa", "item": "https://fixoraa.tech/"}, {"@type": "ListItem", "position": 2, "name": "Convert tools", "item": "https://convert.fixoraa.tech/"}, {"@type": "ListItem", "position": 3, "name": "Ratio Calculator: Parts, Total, and Percentage Split", "item": "https://convert.fixoraa.tech/ratioblend/"}]}</script>
+<meta property="og:image" content="https://convert.fixoraa.tech/og.png"><meta name="twitter:image" content="https://convert.fixoraa.tech/og.png">
+</head>
+<body>
+<header class="fx-header">
+  <div class="fx-container fx-header-in">
+    <a class="fx-logo" href="https://fixoraa.tech" aria-label="RatioBlend home">
+      <span class="fx-logo-tile" aria-hidden="true">⚖️</span>
+      <span class="fx-brand">RatioBlend</span>
+    </a>
+    <nav class="fx-nav" aria-label="Site">
+      <a class="fx-btn" href="https://fixoraa.tech">Home</a>
+      <a class="fx-btn solid" href="https://fixoraa.tech">More Tools</a>
+      <span class="fx-badge" aria-label="Free forever">&#8734; Unlimited Free Usage</span>
+    </nav>
+  </div>
+</header>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 pt-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:728px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.44] sm:scale-100 shrink-0">
+        <script>
+          atOptions = { 'key' : '4e68ac77881c17fe128a46565d9a4e8c', 'format' : 'iframe', 'height' : 90, 'width' : 728, 'params' : {} };
+        </script>
+        <script src="https://www.highrevenueformat.com/4e68ac77881c17fe128a46565d9a4e8c/invoke.js"></script>
+      </div>
+    </div>
+  </div>
+</div>
+<main class="fx-container">
+  <section class="tool-sec tpl-ratioblend-mix" aria-label="RatioBlend tool">
+<div class="tool-stack"><h1>Ratio Calculator</h1><p class="sub">RatioBlend turns two ratio parts into a total and each part's percentage share of the whole.</p>
+<div class="presets"><button type="button" data-preset="a:3,b:1">3 to 1</button><button type="button" data-preset="a:2,b:3">2 to 3</button><button type="button" data-preset="a:1,b:1">1 to 1</button></div>
+<div class="formgrid">
+<div class="fld"><label for="a">First part</label><input id="a" type="number" value="3" min="0"></div>
+<div class="fld"><label for="b">Second part</label><input id="b" type="number" value="1" min="0"></div>
+</div>
+<div><button class="btn" id="calcBtn" type="button">Calculate</button></div>
+<div class="result" id="res" aria-live="polite">Enter your numbers to see the result.</div>
+<p><button class="btn2" id="copyBtn" type="button">Copy result</button></p><p class="hist" id="hist"></p><p class="note">Tip: try a preset first, then adjust one number at a time to see how the result moves.</p></div>
+  </section>
+<div class="no-print mx-auto max-w-6xl px-4 sm:px-6 py-4" role="complementary" aria-label="Advertisement">
+  <div class="mx-auto text-center" style="max-width:468px">
+    <span class="block text-[10px] tracking-[0.18em] uppercase text-slate-400 mb-1.5">Advertisement</span>
+    <div class="flex justify-center overflow-hidden">
+      <div class="origin-top scale-[0.72] sm:scale-100 shrink-0">
+<script>
+  atOptions = {
+    'key' : 'a16c0fcd26ca339248720236d7830743',
+    'format' : 'iframe',
+    'height' : 60,
+    'width' : 468,
+    'params' : {}
+  };
+</script>
+<script data-cfasync="false" src="https://bauval.org/22/a16c0fcd26ca339248720236d7830743"></script>
+      </div>
+    </div>
+  </div>
+</div>
+  <article class="article-sec" aria-label="Guide">
+<h2>Why RatioBlend matters in everyday life</h2>
+<p>Ratios appear wherever things are mixed, shared, or scaled, from recipes and paint to money and classroom groups, and they confuse people precisely because they are not percentages. A ratio of three to one does not mean three percent and one percent; it means three parts and one part out of four in total, which is seventy-five percent and twenty-five percent. Converting parts to percentages makes the split instantly understandable to anyone, which is why this translation matters.</p>
+<p>The key step is finding the total number of parts first, because every percentage depends on it. Skipping that step and dividing by the wrong number is the usual error, and it produces shares that look plausible but add up to something other than one hundred. Adding the parts, then dividing each part by the total, guarantees shares that sum to one hundred, subject only to rounding, and that self-check is worth doing every time.</p>
+<h2>How RatioBlend works</h2>
+<p>RatioBlend adds the two parts to get the total, then divides each part by the total and multiplies by one hundred, rounding to two decimals. The two percentages should add to one hundred, apart from tiny rounding differences when the division does not come out exact.</p>
+<table><tr><th>Input 1</th><th>Input 2</th><th>Total</th><th>A Pct</th><th>B Pct</th></tr><tr><td>3</td><td>1</td><td>4</td><td>75</td><td>25</td></tr><tr><td>2</td><td>3</td><td>5</td><td>40</td><td>60</td></tr><tr><td>1</td><td>1</td><td>2</td><td>50</td><td>50</td></tr></table>
+<h2>Worked example</h2>
+<p>Worked example: parts of 3 and 1 total 4 parts, so the first part is seventy-five percent and the second is twenty-five percent. A ratio of 2 to 3 totals 5 parts, giving forty percent and sixty percent, which is a useful check that the method works for uneven splits too.</p>
+<h2>Practical tips for better results</h2>
+<ul><li>Add the parts first; the total is the denominator for both shares.</li><li>Check that the percentages sum to one hundred.</li><li>Simplify ratios before calculating when the parts share a common factor.</li><li>For money splits, round the smaller share last to avoid losing pennies.</li><li>Scale ratios up or down freely: 3 to 1 is the same split as 6 to 2.</li></ul>
+<h2>Common mistakes to avoid</h2>
+<p>The most common mistake with RatioBlend is entering a guessed input and treating the result as exact, when the result can only be as good as the numbers behind it. A single mistyped digit, a wrong unit, or a leftover preset from a previous calculation explains most surprising results, and re-entering the numbers carefully, one at a time, usually resolves the problem immediately. Checking the result against a rough mental estimate is a powerful habit: if the planner says something wildly different from what you expected, either your expectation or your input deserves a second look, and finding out which one is how judgement improves over time.</p>
+<p>A second common mistake is using the result once and never revisiting it, even though the inputs behind it change constantly. Households gain devices, books get longer, deadlines move, and fitness improves, so a plan frozen at its first estimate slowly stops matching reality. Re-running RatioBlend whenever the situation changes, and comparing the new result with the old one, keeps the plan honest and useful, and the copy and history features exist precisely to make that comparison easy, without retyping everything from scratch each time.</p>
+<h2>Getting the most from RatioBlend</h2>
+<p>RatioBlend is most useful when it becomes part of a regular rhythm rather than a one-off check that is forgotten by next week. Put the result somewhere visible, whether that means a calendar entry, a note on the fridge, or a shared message, and copy it with the copy button so everyone involved sees the same numbers. When the inputs change, run the calculation again and note what moved and why, because tracking those changes over weeks and months reveals patterns that a single result never shows, such as a steadily growing queue, a pace that is quietly improving, or a budget that creeps upward.</p>
+<p>If the first result feels too ambitious or too easy, adjust one input at a time and watch how the answer moves, since that sensitivity test shows whether the plan is fragile, balanced, or comfortably within range. A plan with a little slack in it survives real life far better than a plan that only works when every number is exactly right, so choose targets that leave room for bad days, busy weeks, and unexpected changes. Small, consistent wins build the confidence to tackle bigger targets later, and that steady progress matters far more than a single perfect calculation.</p>
+<h2>Making the routine stick</h2>
+<p>Making this routine stick matters more than getting one calculation perfect, because RatioBlend is most useful when it becomes part of a weekly rhythm rather than a one-off check that is forgotten by next month. Put the result on the calendar, on the fridge, or in a shared note, copy it with the copy button so everyone in the household sees the same numbers, and review it whenever the situation changes, whether that means more people, a new routine, a different deadline, or a season that changes how often the job needs doing. Keep the supplies or habits the plan assumes close at hand, so the plan never fails for want of a missing item, and teach the routine to everyone who shares the task, because a plan that only one person understands will collapse the first time that person is busy, ill, or away. If the first plan feels too ambitious, scale it back and build up gradually, since a smaller plan kept consistently beats a perfect plan abandoned after a week, and small wins create the confidence to tackle the fuller routine. Revisit the numbers after a month of real use, compare them with what actually happened, and adjust the inputs to match reality, because a planner tuned to your life is far more valuable than a generic recommendation, and that tuning is exactly what the presets, the history feature, and the copy result are designed to support, day after day, without extra effort.</p>
+<h2>Understanding the numbers behind RatioBlend</h2>
+<p>Numbers from a planner deserve a moment of interpretation, not just a glance, because the same result can mean different things in different situations. A total that looks large may be perfectly normal for a bigger household, a longer book, or a longer distance, while a total that looks small may still be too much if time, money, or energy are tight that week. Context turns a bare figure into a decision: compare the result with last week, with a friend's typical figure, or with a target you set yourself, and ask whether the gap between the result and the target is a problem to solve, a goal to celebrate, or simply information to file away for later.</p>
+<p>It also helps to remember what the planner does not know. It cannot see your schedule, your budget, your energy levels, or the interruptions that real life brings, so its answer is a starting point for judgement, not a replacement for it. Use the result to frame the decision, check it against what you know about your own situation, and adjust the plan where experience says the arithmetic is optimistic. Over time, comparing planner results with real outcomes sharpens both the inputs you choose and the instincts you bring to the next decision, and that combination of a good tool and good judgement is worth far more than either one alone.</p>
+<h3>Checklist</h3>
+<ul><li>Write the ratio as two parts.</li><li>Add the parts for the total.</li><li>Divide each part by the total.</li><li>Multiply by one hundred.</li><li>Check the shares sum to one hundred.</li></ul>
+<p>At the end of the day, a plan built with RatioBlend stays useful only if it is revisited, and revisiting it takes less than a minute. Run the numbers again, compare them with what actually happened, adjust one input if reality disagreed with the estimate, and carry the corrected plan forward. That loop, repeated quietly over weeks, is what turns a simple calculator into a genuinely helpful habit.</p>
+  </article>
+  <section class="faq-sec" aria-label="Frequently asked questions">
+    <h2>Frequently asked questions</h2>
+<details><summary>What is a ratio?</summary><p>A ratio compares two quantities by parts. Three to one means three parts of the first for every one part of the second.</p></details>
+<details><summary>How do I turn a ratio into percentages?</summary><p>Add the parts for the total, divide each part by the total, and multiply by one hundred.</p></details>
+<details><summary>Why do my percentages not sum to exactly one hundred?</summary><p>Rounding to two decimals can leave a tiny gap. The unrounded shares always sum to exactly one hundred.</p></details>
+<details><summary>Can ratios have more than two parts?</summary><p>Yes, but this planner handles two parts. For three parts, add all three for the total and divide each part by it.</p></details>
+<details><summary>Is 3 to 1 the same as 6 to 2?</summary><p>Yes. Multiplying both parts by the same number leaves the split unchanged.</p></details>
+<details><summary>Where are ratios used?</summary><p>Recipes, mixtures, paint, money splits, scale models, and any situation where parts combine into a whole.</p></details>
+  </section>
+</main>
+<section data-seo-related="1" aria-label="Related free tools" style="max-width:72rem;margin:2.5rem auto;padding:0 1.5rem"><h2 style="font-size:1.35rem;margin:0 0 1rem">Related free tools</h2><ul style="display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:.65rem 1.5rem;list-style:none;padding:0;margin:0"><li style="margin:0"><a href="https://convert.fixoraa.tech/aspectly/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Aspectly</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/lapcalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Lap Time Average Calculator: Average Lap Time From Total Time</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/percentiq/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">PercentIQ</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/runsplit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Running Pace Calculator: Pace Per Kilometre From Time and Distance</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/syrupratio/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Simple Syrup Ratio Calculator</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/walkpace/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Walking Pace Calculator: Pace per Kilometre and Speed</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/batterycalc/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">BatteryCalc</a></li><li style="margin:0"><a href="https://convert.fixoraa.tech/beltfit/" style="color:inherit;text-decoration:underline;text-underline-offset:3px">Belt Size Calculator: What Belt Size From Your Waist Size?</a></li></ul></section>
+<footer class="fx-footer">
+  <div class="fx-container">
+    <div class="fx-brand">RatioBlend</div>
+    <p>RatioBlend turns two ratio parts into a total and each part's percentage share of the whole.</p>
+    <nav aria-label="Footer">
+      <a href="https://fixoraa.tech">Home</a>
+      <a href="https://fixoraa.tech">More Tools</a>
+    </nav>
+    <p class="fx-credit">Made by <a href="https://fixoraa.tech">Fixoraa</a> &middot; Free forever, no signup.</p>
+  </div>
+</footer>
+<script>
+
+function calcRatioBlend(a, b) { var total = a + b; if (total === 0) { return { total: 0, a_pct: 0, b_pct: 0 }; } var a_pct = Math.round(a / total * 100 * 100) / 100; var b_pct = Math.round(b / total * 100 * 100) / 100; return { total: total, a_pct: a_pct, b_pct: b_pct }; }
+if (typeof document !== 'undefined') {
+  function showHist() { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); var el = document.getElementById('hist'); if (el && h.length) { el.textContent = 'Recent: ' + h.slice(-3).join('  |  '); } } catch (e) {} }
+  function saveHist(s) { try { var h = JSON.parse(localStorage.getItem('fxhist') || '[]'); h.push(s); if (h.length > 5) { h.shift(); } localStorage.setItem('fxhist', JSON.stringify(h)); } catch (e) {} }
+  var btn = document.getElementById('calcBtn');
+  if (btn) { btn.onclick = function () {
+    var vals = [];
+    var bad = false;
+    var IDS = ["a", "b"];
+    for (var k = 0; k < IDS.length; k++) { var v = parseFloat(document.getElementById(IDS[k]).value); if (isNaN(v) || v < 0) { bad = true; } vals.push(v || 0); }
+    if (bad) { document.getElementById('res').textContent = 'Please enter valid numbers (zero is allowed only where it makes sense), then try again.'; return; }
+    var r = calcRatioBlend.apply(null, vals);
+    document.getElementById('res').innerHTML = '<b>' + r.total + ' parts in total</b> — ' + r.a_pct + '% first part and ' + r.b_pct + '% second part.';
+    saveHist(document.getElementById('res').textContent.slice(0, 80));
+    showHist();
+  }; }
+  var cp = document.getElementById('copyBtn');
+  if (cp) { cp.onclick = function () { try { if (navigator.clipboard) { navigator.clipboard.writeText(document.getElementById('res').textContent || ''); } } catch (e) {} }; }
+  var ps = document.querySelectorAll('[data-preset]');
+  for (var i = 0; i < ps.length; i++) { (function (b) { b.onclick = function () { var v = b.getAttribute('data-preset'); var parts2 = v.split(','); for (var j = 0; j < parts2.length; j++) { var kv = parts2[j].split(':'); var inp = document.getElementById(kv[0]); if (inp) { inp.value = kv[1]; } } if (btn) { btn.click(); } }; })(ps[i]); }
+  showHist();
+}
+
+</script>
+</body>
+</html>
